@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { LayoutDashboard, LogOut, Menu, ShoppingBag } from "lucide-react";
+import { LayoutDashboard, LogOut, Menu, ShoppingBag, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -72,6 +72,10 @@ export function Navbar() {
         <div className="hidden items-center gap-2 md:flex">
           {ready && user ? (
             <>
+              <Button variant="ghost" size="sm" render={<Link href="/profile" />}>
+                <UserRound aria-hidden="true" />
+                Profile
+              </Button>
               <Button
                 variant="ghost"
                 size="sm"
@@ -150,6 +154,18 @@ export function Navbar() {
                       {user.name}
                     </span>
                   </p>
+                  <SheetClose
+                    render={
+                      <Button
+                        variant="ghost"
+                        className="w-full"
+                        render={<Link href="/profile" />}
+                      />
+                    }
+                  >
+                    <UserRound aria-hidden="true" />
+                    Profile
+                  </SheetClose>
                   <SheetClose
                     render={
                       <Button

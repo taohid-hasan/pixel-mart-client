@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
 import { toast } from "@/components/ui/toast";
 import { getDashboardPath } from "@/lib/auth-redirect";
@@ -15,11 +15,28 @@ interface AuthContextValue {
   refetch: () => Promise<void>;
 }
 
+const PROTECTED_PREFIXES = [
+  "/dashboard",
+  "/seller",
+  "/admin",
+  "/profile",
+  "/orders",
+  "/checkout",
+];
+
+function isProtectedPath(pathname: string) {
+  return PROTECTED_PREFIXES.some(
+    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
+  );
+}
+
 const AuthContext = React.createContext<AuthContextValue | null>(null);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const router = useRouter();
+  const pathname = usePathname();
   const { data: session, isPending, refetch } = authClient.useSession();
+  const loggingOutRef = React.useRef(false);
 
   const user = React.useMemo<AuthUser | null>(() => {
     if (!session?.user) return null;
@@ -34,10 +51,25 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     };
   }, [session]);
 
+  // If a session expires (or is revoked) while the user is on a private page,
+  // send them to login and flag the expired state.
+  React.useEffect(() => {
+    if (!isProtectedPath(pathname)) {
+      loggingOutRef.current = false;
+      return;
+    }
+    if (isPending || user || loggingOutRef.current) return;
+
+    const redirect = encodeURIComponent(pathname);
+    router.replace(`/login?redirect=${redirect}&expired=1`);
+  }, [isPending, user, pathname, router]);
+
   const logout = React.useCallback(async () => {
+    loggingOutRef.current = true;
     try {
       const { error } = await authClient.signOut();
       if (error) {
+        loggingOutRef.current = false;
         toast.add({
           title: "Logout failed",
           description: error.message ?? "Please try again.",
@@ -53,6 +85,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       router.push("/");
       router.refresh();
     } catch {
+      loggingOutRef.current = false;
       toast.add({
         title: "Logout failed",
         description: "Something went wrong. Please try again.",

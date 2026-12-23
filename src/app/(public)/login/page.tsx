@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { Eye, EyeOff, LogIn } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -29,11 +29,24 @@ export function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const redirectParam = searchParams.get("redirect") ?? searchParams.get("next");
+  const expired = searchParams.get("expired") === "1";
+  const expiredShownRef = useRef(false);
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    if (expired && !expiredShownRef.current) {
+      expiredShownRef.current = true;
+      toast.add({
+        title: "Session expired",
+        description: "Your session has expired. Please log in again.",
+        type: "error",
+      });
+    }
+  }, [expired]);
 
   const safeRedirect = getSafeRedirect(redirectParam);
   const googleCallback = `/auth/callback${
