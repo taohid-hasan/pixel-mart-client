@@ -5,3 +5,4 @@ export {
   type ApiRequestOptions,
   type QueryValue,
 } from "./client";
+export { uploadImageToImgBB } from "./imgbb";
