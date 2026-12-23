@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
 import { toast } from "@/components/ui/toast";
 import { getDashboardPath } from "@/lib/auth-redirect";
@@ -34,7 +34,6 @@ const AuthContext = React.createContext<AuthContextValue | null>(null);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const router = useRouter();
-  const pathname = usePathname();
   const { data: session, isPending, refetch } = authClient.useSession();
   const loggingOutRef = React.useRef(false);
 
@@ -54,15 +53,21 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   // If a session expires (or is revoked) while the user is on a private page,
   // send them to login and flag the expired state.
   React.useEffect(() => {
+    if (typeof window === "undefined") return;
+    const pathname = window.location.pathname;
     if (!isProtectedPath(pathname)) {
       loggingOutRef.current = false;
       return;
     }
-    if (isPending || user || loggingOutRef.current) return;
+    if (user) {
+      loggingOutRef.current = false;
+      return;
+    }
+    if (isPending || loggingOutRef.current) return;
 
     const redirect = encodeURIComponent(pathname);
     router.replace(`/login?redirect=${redirect}&expired=1`);
-  }, [isPending, user, pathname, router]);
+  }, [isPending, user, router]);
 
   const logout = React.useCallback(async () => {
     loggingOutRef.current = true;

@@ -115,6 +115,7 @@ const PAGE_TITLES: Record<string, string> = {
   "/dashboard/orders": "My Orders",
   "/seller": "Seller Dashboard",
   "/seller/products": "My Products",
+  "/seller/products/new": "Add Product",
   "/admin": "Admin Dashboard",
   "/admin/applications": "Seller Applications",
   "/admin/products": "Product Approvals",
@@ -127,6 +128,8 @@ function normalizeRole(role?: string) {
 }
 
 function getPageTitle(pathname: string) {
+  if (/^\/seller\/products\/[^/]+\/edit$/.test(pathname)) return "Edit Product";
+  if (/^\/seller\/products\/[^/]+$/.test(pathname)) return "Product Details";
   if (PAGE_TITLES[pathname]) return PAGE_TITLES[pathname];
   const match = Object.keys(PAGE_TITLES)
     .filter((path) => path !== "/" && pathname.startsWith(`${path}/`))
