@@ -260,25 +260,38 @@ export function ProductDetailView({ productId }: { productId: string }) {
       if (!product) return;
       setPendingAction(kind);
       try {
-        const cart = await addToCart(product.id);
-        const itemCount = cart?.summary?.itemCount ?? 0;
+        let cart: Awaited<ReturnType<typeof addToCart>> | null = null;
+        try {
+          cart = await addToCart(product.id);
+        } catch (err: unknown) {
+          const alreadyInCart =
+            kind === "buy" &&
+            err instanceof ApiError &&
+            err.status === 409 &&
+            /cart/i.test(err.message);
+          if (!alreadyInCart) throw err;
+        }
+
         if (kind === "buy") {
           toast.add({
-            title: "Added for checkout",
-            description: `${product.name} is ready for checkout${
-              itemCount > 0
-                ? ` (${itemCount} ${itemCount === 1 ? "item" : "items"} in cart)`
-                : ""
-            }.`,
+            title: "Proceeding to checkout",
+            description: `${product.name} is ready for checkout.`,
             type: "success",
           });
-        } else {
-          toast.add({
-            title: "Added to cart",
-            description: `${product.name} was added to your cart.`,
-            type: "success",
-          });
+          router.push("/checkout");
+          return;
         }
+
+        const itemCount = cart?.summary?.itemCount ?? 0;
+        toast.add({
+          title: "Added to cart",
+          description: `${product.name} was added to your cart${
+            itemCount > 0
+              ? ` (${itemCount} ${itemCount === 1 ? "item" : "items"} in cart)`
+              : ""
+          }.`,
+          type: "success",
+        });
       } catch (err: unknown) {
         toast.add({
           title:
@@ -293,7 +306,7 @@ export function ProductDetailView({ productId }: { productId: string }) {
         setPendingAction(null);
       }
     },
-    [product],
+    [product, router],
   );
 
   // Guests sent to login return with ?action=cart|buy. Complete that action
@@ -532,7 +545,7 @@ export function ProductDetailView({ productId }: { productId: string }) {
                   ) : (
                     <Zap aria-hidden="true" />
                   )}
-                  {pendingAction === "buy" ? "Adding..." : "Buy Now"}
+                  {pendingAction === "buy" ? "Preparing checkout..." : "Buy Now"}
                 </Button>
                 <Button
                   type="button"

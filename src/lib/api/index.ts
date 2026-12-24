@@ -9,7 +9,9 @@ export { uploadImageToImgBB } from "./imgbb";
 export {
   addToCart,
   browsePublicProducts,
+  clearCart,
   getActiveCategories,
+  getCart,
   getFeaturedProducts,
   getFeaturedSellers,
   getLatestReviews,
@@ -17,6 +19,8 @@ export {
   getPublicProduct,
   getRecentProducts,
   getTrendingProducts,
+  initCheckout,
+  removeCartItem,
   type BrowsePublicProductsParams,
   type PublicProductPage,
 } from "./marketplace";

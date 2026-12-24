@@ -24,6 +24,8 @@ const ROUTE_ROLES: Array<{ prefix: string; roles: Role[] }> = [
   { prefix: "/admin", roles: ["admin"] },
   { prefix: "/seller", roles: ["seller"] },
   { prefix: "/dashboard", roles: ["buyer"] },
+  { prefix: "/cart", roles: ["buyer"] },
+  { prefix: "/checkout", roles: ["buyer"] },
   { prefix: "/profile", roles: ALL_ROLES },
 ];
 
@@ -116,5 +118,7 @@ export const config = {
     "/seller/:path*",
     "/admin/:path*",
     "/profile/:path*",
+    "/cart/:path*",
+    "/checkout/:path*",
   ],
 };

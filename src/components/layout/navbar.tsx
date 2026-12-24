@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { LayoutDashboard, LogOut, Menu, ShoppingBag, UserRound } from "lucide-react";
+import { LayoutDashboard, LogOut, Menu, ShoppingBag, ShoppingCart, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -34,6 +34,9 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
 
   const dashboardHref = getDashboardPath(user);
+  const isBuyer =
+    Boolean(user) &&
+    (user?.role ?? "buyer").toLowerCase() === "buyer";
 
   return (
     <header className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
@@ -72,6 +75,16 @@ export function Navbar() {
         <div className="hidden items-center gap-2 md:flex">
           {ready && user ? (
             <>
+              {isBuyer ? (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  render={<Link href="/cart" />}
+                >
+                  <ShoppingCart aria-hidden="true" />
+                  Cart
+                </Button>
+              ) : null}
               <Button variant="ghost" size="sm" render={<Link href="/profile" />}>
                 <UserRound aria-hidden="true" />
                 Profile
@@ -91,6 +104,10 @@ export function Navbar() {
             </>
           ) : ready ? (
             <>
+              <Button variant="ghost" size="sm" render={<Link href="/cart" />}>
+                <ShoppingCart aria-hidden="true" />
+                Cart
+              </Button>
               <Button variant="ghost" size="sm" render={<Link href="/login" />}>
                 Login
               </Button>
@@ -154,6 +171,20 @@ export function Navbar() {
                       {user.name}
                     </span>
                   </p>
+                  {isBuyer ? (
+                    <SheetClose
+                      render={
+                        <Button
+                          variant="ghost"
+                          className="w-full"
+                          render={<Link href="/cart" />}
+                        />
+                      }
+                    >
+                      <ShoppingCart aria-hidden="true" />
+                      Cart
+                    </SheetClose>
+                  ) : null}
                   <SheetClose
                     render={
                       <Button
@@ -192,6 +223,18 @@ export function Navbar() {
                 </>
               ) : ready ? (
                 <>
+                  <SheetClose
+                    render={
+                      <Button
+                        variant="ghost"
+                        className="w-full"
+                        render={<Link href="/cart" />}
+                      />
+                    }
+                  >
+                    <ShoppingCart aria-hidden="true" />
+                    Cart
+                  </SheetClose>
                   <SheetClose
                     render={
                       <Button

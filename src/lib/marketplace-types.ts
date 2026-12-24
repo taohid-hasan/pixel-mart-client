@@ -111,3 +111,17 @@ export interface CartState {
   items: CartItem[];
   summary: CartSummary;
 }
+
+export interface CheckoutInitInput {
+  phone?: string;
+}
+
+export interface CheckoutSession {
+  orderId: string;
+  transactionId: string;
+  subtotal: number;
+  discount: number;
+  finalAmount: number;
+  currency: string;
+  gatewayUrl: string;
+}

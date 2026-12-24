@@ -1,5 +1,7 @@
 import type {
   CartState,
+  CheckoutInitInput,
+  CheckoutSession,
   FeaturedSeller,
   ProductReview,
   PublicCategory,
@@ -94,11 +96,57 @@ export async function getProductReviews(
   return reviews.filter((review) => review.productId === productId);
 }
 
+function normalizeCartState(state: CartState | null | undefined): CartState {
+  if (!state) {
+    throw new ApiError("Could not load your cart.", 500);
+  }
+  const items = Array.isArray(state.items) ? state.items : [];
+  const summary = state.summary ?? {
+    itemCount: items.length,
+    subtotal: 0,
+    discount: 0,
+    finalAmount: 0,
+  };
+  return { items, summary };
+}
+
 export async function addToCart(productId: string): Promise<CartState> {
   const response = await api.post<ApiEnvelope<CartState>>("/cart", {
     productId,
   });
-  return response.data;
+  return normalizeCartState(response.data);
+}
+
+export async function getCart(): Promise<CartState> {
+  const response = await api.get<ApiEnvelope<CartState>>("/cart");
+  return normalizeCartState(response.data);
+}
+
+export async function removeCartItem(productId: string): Promise<CartState> {
+  const response = await api.delete<ApiEnvelope<CartState>>(
+    `/cart/${encodeURIComponent(productId)}`,
+  );
+  return normalizeCartState(response.data);
+}
+
+export async function clearCart(): Promise<CartState> {
+  const response = await api.delete<ApiEnvelope<CartState>>("/cart");
+  return normalizeCartState(response.data);
+}
+
+export async function initCheckout(
+  input: CheckoutInitInput = {},
+): Promise<CheckoutSession> {
+  const phone = input.phone?.trim();
+  const response = await api.post<ApiEnvelope<CheckoutSession>>(
+    "/orders/init",
+    phone ? { phone } : {},
+  );
+  const session = response.data;
+  if (!session || typeof session.gatewayUrl !== "string" || !session.gatewayUrl) {
+    throw new ApiError("The payment gateway did not return a redirect URL.", 502);
+  }
+  return session;
 }
 
 export function getFeaturedProducts(limit = 6) {
