@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowUpRight, Star, Store } from "lucide-react";
 import { SectionEmpty, SectionError } from "@/components/home/section-feedback";
+import { HoverLift } from "@/components/motion/hover-lift";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -45,15 +46,16 @@ function CreatorCard({ seller }: { seller: FeaturedSeller }) {
     : 0;
 
   return (
-    <Card className="h-full gap-0 py-0">
-      <CardContent className="flex h-full flex-col gap-4 p-5">
-        <div className="flex items-start gap-3">
-          <Avatar size="lg" className="size-12 shrink-0">
-            {seller.image ? (
-              <AvatarImage src={seller.image} alt={displayName} />
-            ) : null}
-            <AvatarFallback>{getInitials(displayName)}</AvatarFallback>
-          </Avatar>
+    <HoverLift>
+      <Card className="h-full gap-0 py-0 transition-shadow duration-200 hover:shadow-md">
+        <CardContent className="flex h-full flex-col gap-4 p-5">
+          <div className="flex items-start gap-3">
+            <Avatar size="lg" className="size-12 shrink-0">
+              {seller.image ? (
+                <AvatarImage src={seller.image} alt={displayName} />
+              ) : null}
+              <AvatarFallback>{getInitials(displayName)}</AvatarFallback>
+            </Avatar>
           <div className="flex min-w-0 flex-1 flex-col">
             <h3 className="truncate" title={displayName}>
               {displayName}
@@ -113,7 +115,8 @@ function CreatorCard({ seller }: { seller: FeaturedSeller }) {
           <ArrowUpRight aria-hidden="true" />
         </Button>
       </CardContent>
-    </Card>
+      </Card>
+    </HoverLift>
   );
 }
 

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ImageOff, Star } from "lucide-react";
+import { HoverLift } from "@/components/motion/hover-lift";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
@@ -37,26 +38,27 @@ export function ProductCard({ product, className }: ProductCardProps) {
   const rating = Number.isFinite(product.rating) ? product.rating : 0;
 
   return (
-    <Card
-      className={cn(
-        "group h-full gap-0 overflow-hidden py-0 transition-shadow hover:shadow-md",
-        className,
-      )}
-    >
-      <Link
-        href={`/products/${product.id}`}
-        className="flex h-full flex-col outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+    <HoverLift>
+      <Card
+        className={cn(
+          "group h-full gap-0 overflow-hidden py-0 transition-shadow duration-200 hover:shadow-md",
+          className,
+        )}
       >
-        <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-muted">
-          {product.thumbnail ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={product.thumbnail}
-              alt={product.name}
-              loading="lazy"
-              className="size-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-            />
-          ) : (
+        <Link
+          href={`/products/${product.id}`}
+          className="flex h-full flex-col outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+        >
+          <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-muted">
+            {product.thumbnail ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={product.thumbnail}
+                alt={product.name}
+                loading="lazy"
+                className="size-full object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.03]"
+              />
+            ) : (
             <div className="flex size-full items-center justify-center text-muted-foreground">
               <ImageOff className="size-6" aria-hidden="true" />
             </div>
@@ -137,7 +139,8 @@ export function ProductCard({ product, className }: ProductCardProps) {
             </div>
           </div>
         </div>
-      </Link>
-    </Card>
+        </Link>
+      </Card>
+    </HoverLift>
   );
 }

@@ -25,6 +25,8 @@ import {
 } from "@/components/home/home-info-sections";
 import { LatestReviewsSection } from "@/components/home/latest-reviews-section";
 import { HomeProductSection } from "@/components/home/product-sections";
+import { HoverLift } from "@/components/motion/hover-lift";
+import { Reveal } from "@/components/motion/reveal";
 import { SearchBar } from "@/components/search/search-bar";
 
 const quickSearches = ["UI Kits", "Icons", "Templates", "Mockups"];
@@ -131,7 +133,8 @@ function TypographyPreview() {
 export default function HomePage() {
   return (
     <div className="flex flex-col">
-      <section className="relative w-full overflow-hidden border-b bg-muted/25">
+      <Reveal>
+        <section className="relative w-full overflow-hidden border-b bg-muted/25">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,color-mix(in_oklch,var(--border),transparent_55%)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_oklch,var(--border),transparent_55%)_1px,transparent_1px)] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" style={{ backgroundSize: "3rem 3rem" }}
@@ -211,82 +214,108 @@ export default function HomePage() {
               </div>
 
               <div className="grid gap-3 sm:grid-cols-2">
-                <Card className="gap-0 py-0 transition-shadow hover:shadow-md">
-                  <CardHeader className="px-3 pt-3 pb-0">
-                    <p className="text-xs font-medium text-muted-foreground">
-                      UI Kits
-                    </p>
-                  </CardHeader>
-                  <CardContent className="p-3">
-                    <UiKitPreview />
-                  </CardContent>
-                </Card>
-                <Card className="gap-0 py-0 transition-shadow hover:shadow-md">
-                  <CardHeader className="px-3 pt-3 pb-0">
-                    <p className="text-xs font-medium text-muted-foreground">
-                      Icons
-                    </p>
-                  </CardHeader>
-                  <CardContent className="p-3">
-                    <IconPackPreview />
-                  </CardContent>
-                </Card>
-                <Card className="gap-0 py-0 transition-shadow hover:shadow-md">
-                  <CardHeader className="px-3 pt-3 pb-0">
-                    <p className="text-xs font-medium text-muted-foreground">
-                      Templates
-                    </p>
-                  </CardHeader>
-                  <CardContent className="p-3">
-                    <TemplatePreview />
-                  </CardContent>
-                </Card>
-                <Card className="gap-0 py-0 transition-shadow hover:shadow-md">
-                  <CardHeader className="px-3 pt-3 pb-0">
-                    <p className="text-xs font-medium text-muted-foreground">
-                      Typography
-                    </p>
-                  </CardHeader>
-                  <CardContent className="p-3">
-                    <TypographyPreview />
-                  </CardContent>
-                </Card>
+                <HoverLift>
+                  <Card className="h-full gap-0 py-0 transition-shadow duration-200 hover:shadow-md">
+                    <CardHeader className="px-3 pt-3 pb-0">
+                      <p className="text-xs font-medium text-muted-foreground">
+                        UI Kits
+                      </p>
+                    </CardHeader>
+                    <CardContent className="p-3">
+                      <UiKitPreview />
+                    </CardContent>
+                  </Card>
+                </HoverLift>
+                <HoverLift>
+                  <Card className="h-full gap-0 py-0 transition-shadow duration-200 hover:shadow-md">
+                    <CardHeader className="px-3 pt-3 pb-0">
+                      <p className="text-xs font-medium text-muted-foreground">
+                        Icons
+                      </p>
+                    </CardHeader>
+                    <CardContent className="p-3">
+                      <IconPackPreview />
+                    </CardContent>
+                  </Card>
+                </HoverLift>
+                <HoverLift>
+                  <Card className="h-full gap-0 py-0 transition-shadow duration-200 hover:shadow-md">
+                    <CardHeader className="px-3 pt-3 pb-0">
+                      <p className="text-xs font-medium text-muted-foreground">
+                        Templates
+                      </p>
+                    </CardHeader>
+                    <CardContent className="p-3">
+                      <TemplatePreview />
+                    </CardContent>
+                  </Card>
+                </HoverLift>
+                <HoverLift>
+                  <Card className="h-full gap-0 py-0 transition-shadow duration-200 hover:shadow-md">
+                    <CardHeader className="px-3 pt-3 pb-0">
+                      <p className="text-xs font-medium text-muted-foreground">
+                        Typography
+                      </p>
+                    </CardHeader>
+                    <CardContent className="p-3">
+                      <TypographyPreview />
+                    </CardContent>
+                  </Card>
+                </HoverLift>
               </div>
             </div>
           </div>
         </div>
-      </section>
+        </section>
+      </Reveal>
 
-      <section className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
-        <div className="mb-6 flex flex-col gap-1">
-          <h2 className="text-2xl">Browse by asset type</h2>
-          <p className="text-sm text-muted-foreground">
-            Jump straight into the kind of asset you need.
-          </p>
-        </div>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-          {assetTypes.map(({ label, query, icon: Icon }) => (
-            <Link
-              key={label}
-              href={`/explore?q=${encodeURIComponent(query)}`}
-              className="group flex flex-col gap-3 rounded-xl border bg-background p-4 transition-colors hover:border-primary/40 hover:bg-accent/50 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
-            >
-              <span className="flex size-9 items-center justify-center rounded-lg bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-                <Icon className="size-4" aria-hidden="true" />
-              </span>
-              <span className="text-sm font-medium">{label}</span>
-            </Link>
-          ))}
-        </div>
-      </section>
+      <Reveal>
+        <section className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+          <div className="mb-6 flex flex-col gap-1">
+            <h2 className="text-2xl">Browse by asset type</h2>
+            <p className="text-sm text-muted-foreground">
+              Jump straight into the kind of asset you need.
+            </p>
+          </div>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+            {assetTypes.map(({ label, query, icon: Icon }) => (
+              <HoverLift key={label}>
+                <Link
+                  href={`/explore?q=${encodeURIComponent(query)}`}
+                  className="group flex h-full flex-col gap-3 rounded-xl border bg-background p-4 transition-colors hover:border-primary/40 hover:bg-accent/50 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+                >
+                  <span className="flex size-9 items-center justify-center rounded-lg bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                    <Icon className="size-4" aria-hidden="true" />
+                  </span>
+                  <span className="text-sm font-medium">{label}</span>
+                </Link>
+              </HoverLift>
+            ))}
+          </div>
+        </section>
+      </Reveal>
 
-      <HomeProductSection kind="featured" />
-      <HomeProductSection kind="trending" />
-      <FeaturedCreatorsSection />
-      <WhyPixelMartSection />
-      <LatestReviewsSection />
-      <HomeProductSection kind="recent" />
-      <HowItWorksSection />
+      <Reveal>
+        <HomeProductSection kind="featured" />
+      </Reveal>
+      <Reveal>
+        <HomeProductSection kind="trending" />
+      </Reveal>
+      <Reveal>
+        <FeaturedCreatorsSection />
+      </Reveal>
+      <Reveal>
+        <WhyPixelMartSection />
+      </Reveal>
+      <Reveal>
+        <LatestReviewsSection />
+      </Reveal>
+      <Reveal>
+        <HomeProductSection kind="recent" />
+      </Reveal>
+      <Reveal>
+        <HowItWorksSection />
+      </Reveal>
     </div>
   );
 }

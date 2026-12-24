@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowUpRight, MessageSquare, Star } from "lucide-react";
 import { SectionEmpty, SectionError } from "@/components/home/section-feedback";
+import { HoverLift } from "@/components/motion/hover-lift";
 import { RatingStars } from "@/components/products/rating-stars";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardContent } from "@/components/ui/card";
@@ -31,8 +32,9 @@ function ReviewCard({ review }: { review: ProductReview }) {
     `Rated this product ${rating.toFixed(1)} out of 5.`;
 
   return (
-    <Card className="h-full gap-0 py-0">
-      <CardContent className="flex h-full flex-col gap-4 p-5">
+    <HoverLift>
+      <Card className="h-full gap-0 py-0 transition-shadow duration-200 hover:shadow-md">
+        <CardContent className="flex h-full flex-col gap-4 p-5">
         <div className="flex items-center justify-between gap-2">
           <RatingStars rating={rating} />
           <span className="shrink-0 text-xs text-muted-foreground">
@@ -94,7 +96,8 @@ function ReviewCard({ review }: { review: ProductReview }) {
           </div>
         </div>
       </CardContent>
-    </Card>
+      </Card>
+    </HoverLift>
   );
 }
 

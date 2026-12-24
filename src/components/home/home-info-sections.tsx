@@ -9,6 +9,7 @@ import {
   Star,
   Users,
 } from "lucide-react";
+import { HoverLift } from "@/components/motion/hover-lift";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 
@@ -74,19 +75,21 @@ export function WhyPixelMartSection() {
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {reasons.map(({ title, description, icon: Icon }) => (
-            <Card key={title} className="h-full">
-              <CardContent className="flex h-full flex-col gap-3">
-                <span className="flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                  <Icon className="size-5" aria-hidden="true" />
-                </span>
-                <div className="flex flex-col gap-1.5">
-                  <h3>{title}</h3>
-                  <p className="text-sm leading-relaxed text-muted-foreground">
-                    {description}
-                  </p>
-                </div>
-              </CardContent>
-            </Card>
+            <HoverLift key={title}>
+              <Card className="h-full transition-shadow duration-200 hover:shadow-md">
+                <CardContent className="flex h-full flex-col gap-3">
+                  <span className="flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                    <Icon className="size-5" aria-hidden="true" />
+                  </span>
+                  <div className="flex flex-col gap-1.5">
+                    <h3>{title}</h3>
+                    <p className="text-sm leading-relaxed text-muted-foreground">
+                      {description}
+                    </p>
+                  </div>
+                </CardContent>
+              </Card>
+            </HoverLift>
           ))}
         </div>
       </div>
@@ -107,24 +110,26 @@ export function HowItWorksSection() {
       <ol className="grid gap-4 md:grid-cols-3">
         {steps.map(({ title, description, icon: Icon }, index) => (
           <li key={title} className="h-full">
-            <Card className="h-full">
-              <CardContent className="flex h-full flex-col gap-4">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                    <Icon className="size-5" aria-hidden="true" />
-                  </span>
-                  <span className="flex size-8 items-center justify-center rounded-full border bg-background text-sm font-semibold text-muted-foreground">
-                    {index + 1}
-                  </span>
-                </div>
-                <div className="flex flex-col gap-1.5">
-                  <h3>{title}</h3>
-                  <p className="text-sm leading-relaxed text-muted-foreground">
-                    {description}
-                  </p>
-                </div>
-              </CardContent>
-            </Card>
+            <HoverLift>
+              <Card className="h-full transition-shadow duration-200 hover:shadow-md">
+                <CardContent className="flex h-full flex-col gap-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                      <Icon className="size-5" aria-hidden="true" />
+                    </span>
+                    <span className="flex size-8 items-center justify-center rounded-full border bg-background text-sm font-semibold text-muted-foreground">
+                      {index + 1}
+                    </span>
+                  </div>
+                  <div className="flex flex-col gap-1.5">
+                    <h3>{title}</h3>
+                    <p className="text-sm leading-relaxed text-muted-foreground">
+                      {description}
+                    </p>
+                  </div>
+                </CardContent>
+              </Card>
+            </HoverLift>
           </li>
         ))}
       </ol>
