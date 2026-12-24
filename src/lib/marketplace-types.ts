@@ -4,6 +4,25 @@ export interface PublicProductCategory {
   slug: string;
 }
 
+export type PublicProductSort =
+  | "newest"
+  | "best_selling"
+  | "price_asc"
+  | "price_desc";
+
+export interface PublicCategory extends PublicProductCategory {
+  description?: string;
+  active?: boolean;
+  sortOrder?: number;
+}
+
+export interface PublicProductListMeta {
+  page: number;
+  limit: number;
+  total: number;
+  totalPages: number;
+}
+
 export interface ProductCreator {
   id: string;
   name: string;

@@ -7,11 +7,15 @@ export {
 } from "./client";
 export { uploadImageToImgBB } from "./imgbb";
 export {
+  browsePublicProducts,
+  getActiveCategories,
   getFeaturedProducts,
   getFeaturedSellers,
   getLatestReviews,
   getRecentProducts,
   getTrendingProducts,
+  type BrowsePublicProductsParams,
+  type PublicProductPage,
 } from "./marketplace";
 export {
   uploadProductAsset,

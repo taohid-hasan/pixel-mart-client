@@ -1,15 +1,74 @@
 import type {
   FeaturedSeller,
   ProductReview,
+  PublicCategory,
   PublicProduct,
+  PublicProductListMeta,
+  PublicProductSort,
 } from "@/lib/marketplace-types";
 import type { ApiEnvelope } from "@/lib/product-types";
 import { api } from "./client";
+
+export interface BrowsePublicProductsParams {
+  q?: string;
+  category?: string;
+  minPrice?: number;
+  maxPrice?: number;
+  rating?: number;
+  fileType?: string;
+  sort?: PublicProductSort;
+  page?: number;
+  limit?: number;
+}
+
+export interface PublicProductPage {
+  items: PublicProduct[];
+  meta: PublicProductListMeta;
+}
 
 async function fetchPublicList<T>(path: string, limit: number) {
   const response = await api.get<ApiEnvelope<T[]>>(path, {
     query: { limit },
   });
+  return response.data ?? [];
+}
+
+export async function browsePublicProducts(
+  params: BrowsePublicProductsParams = {},
+): Promise<PublicProductPage> {
+  const page = params.page ?? 1;
+  const limit = params.limit ?? 12;
+  const response = await api.get<ApiEnvelope<PublicProduct[]>>("/products", {
+    query: {
+      q: params.q?.trim() || undefined,
+      category: params.category || undefined,
+      minPrice: params.minPrice,
+      maxPrice: params.maxPrice,
+      rating: params.rating,
+      fileType: params.fileType || undefined,
+      sort: params.sort ?? "newest",
+      page,
+      limit,
+    },
+  });
+  const items = response.data ?? [];
+  const responseMeta = (response.meta ?? {}) as Partial<PublicProductListMeta>;
+
+  return {
+    items,
+    meta: {
+      page: responseMeta.page ?? page,
+      limit: responseMeta.limit ?? limit,
+      total: responseMeta.total ?? items.length,
+      totalPages:
+        responseMeta.totalPages ??
+        Math.ceil((responseMeta.total ?? items.length) / limit),
+    },
+  };
+}
+
+export async function getActiveCategories() {
+  const response = await api.get<ApiEnvelope<PublicCategory[]>>("/categories");
   return response.data ?? [];
 }
 
