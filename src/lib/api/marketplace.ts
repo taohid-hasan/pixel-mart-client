@@ -3,6 +3,7 @@ import type {
   CheckoutInitInput,
   CheckoutSession,
   FeaturedSeller,
+  Order,
   ProductReview,
   PublicCategory,
   PublicProduct,
@@ -147,6 +148,16 @@ export async function initCheckout(
     throw new ApiError("The payment gateway did not return a redirect URL.", 502);
   }
   return session;
+}
+
+export async function getOrder(orderId: string): Promise<Order> {
+  const response = await api.get<ApiEnvelope<Order>>(
+    `/orders/${encodeURIComponent(orderId)}`,
+  );
+  if (!response.data) {
+    throw new ApiError("Order not found.", 404);
+  }
+  return response.data;
 }
 
 export function getFeaturedProducts(limit = 6) {

@@ -125,3 +125,60 @@ export interface CheckoutSession {
   currency: string;
   gatewayUrl: string;
 }
+
+export type OrderStatus =
+  | "pending"
+  | "paid"
+  | "completed"
+  | "failed"
+  | "cancelled";
+
+export interface OrderItem {
+  productId: string;
+  sellerId: string;
+  name: string;
+  thumbnail: string | null;
+  fileType: string;
+  fileSize: number;
+  price: number;
+  discountPrice: number | null;
+  unitAmount: number;
+  commissionRate: number;
+  platformCommission: number;
+  sellerEarning: number;
+  lastDownloadedAt: string | null;
+  downloadCount: number;
+}
+
+export interface OrderPaymentDetails {
+  gateway?: string;
+  transactionId?: string;
+  validationId?: string;
+  bankTranId?: string | null;
+  cardType?: string | null;
+  cardBrand?: string | null;
+  cardIssuer?: string | null;
+  cardIssuerCountry?: string | null;
+  currency?: string;
+  paidAmount?: number;
+  validatedAt?: string;
+}
+
+export interface Order {
+  id: string;
+  buyerId: string;
+  transactionId: string;
+  status: OrderStatus;
+  currency: string;
+  subtotal: number;
+  discount: number;
+  finalAmount: number;
+  totalCommission: number;
+  totalSellerEarning: number;
+  paymentMethod: string;
+  paymentDetails: OrderPaymentDetails | null;
+  items: OrderItem[];
+  paidAt: string | null;
+  createdAt: string | null;
+  updatedAt: string | null;
+}

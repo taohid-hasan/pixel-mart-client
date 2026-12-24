@@ -15,6 +15,7 @@ export {
   getFeaturedProducts,
   getFeaturedSellers,
   getLatestReviews,
+  getOrder,
   getProductReviews,
   getPublicProduct,
   getRecentProducts,

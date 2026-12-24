@@ -1,5 +1,5 @@
-import { PaymentResultView } from "@/components/payment/payment-result-view";
+import { PaymentSuccessView } from "@/components/payment/payment-success-view";
 
 export default function PaymentSuccessPage() {
-  return <PaymentResultView status="success" />;
+  return <PaymentSuccessView />;
 }
