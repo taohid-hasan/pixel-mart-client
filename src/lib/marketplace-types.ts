@@ -1,0 +1,68 @@
+export interface PublicProductCategory {
+  id: string;
+  name: string;
+  slug: string;
+}
+
+export interface ProductCreator {
+  id: string;
+  name: string;
+  image: string | null;
+  storeName: string | null;
+}
+
+export interface PublicProduct {
+  id: string;
+  sellerId: string;
+  name: string;
+  category: PublicProductCategory;
+  shortDescription: string;
+  fullDescription: string;
+  thumbnail: string;
+  previewImages: string[];
+  price: number;
+  discountPrice: number | null;
+  tags: string[];
+  fileType: string;
+  fileSize: number;
+  status: string;
+  isFeatured: boolean;
+  salesCount: number;
+  rating: number;
+  reviewCount: number;
+  creator?: ProductCreator;
+  createdAt: string | null;
+  updatedAt: string | null;
+}
+
+export interface FeaturedSeller {
+  id: string;
+  name: string;
+  image: string | null;
+  bio: string | null;
+  storeName: string;
+  storeDescription: string | null;
+  approvedProductsCount: number;
+  totalSales: number;
+  averageRating: number;
+  joinedAt: string | null;
+}
+
+export interface ProductReview {
+  id: string;
+  productId: string;
+  rating: number;
+  comment: string;
+  product: {
+    id: string;
+    name: string;
+    thumbnail: string;
+  };
+  reviewer: {
+    id: string;
+    name: string;
+    image: string | null;
+  };
+  createdAt: string | null;
+  updatedAt: string | null;
+}

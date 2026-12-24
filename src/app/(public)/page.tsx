@@ -18,6 +18,13 @@ import {
   CardContent,
   CardHeader,
 } from "@/components/ui/card";
+import { FeaturedCreatorsSection } from "@/components/home/featured-creators-section";
+import {
+  HowItWorksSection,
+  WhyPixelMartSection,
+} from "@/components/home/home-info-sections";
+import { LatestReviewsSection } from "@/components/home/latest-reviews-section";
+import { HomeProductSection } from "@/components/home/product-sections";
 import { SearchBar } from "@/components/search/search-bar";
 
 const quickSearches = ["UI Kits", "Icons", "Templates", "Mockups"];
@@ -272,6 +279,14 @@ export default function HomePage() {
           ))}
         </div>
       </section>
+
+      <HomeProductSection kind="featured" />
+      <HomeProductSection kind="trending" />
+      <FeaturedCreatorsSection />
+      <WhyPixelMartSection />
+      <LatestReviewsSection />
+      <HomeProductSection kind="recent" />
+      <HowItWorksSection />
     </div>
   );
 }
