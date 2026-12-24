@@ -85,3 +85,29 @@ export interface ProductReview {
   createdAt: string | null;
   updatedAt: string | null;
 }
+
+export interface CartItem {
+  productId: string;
+  name: string;
+  thumbnail: string;
+  category: PublicProductCategory;
+  creator: ProductCreator | null;
+  fileType: string;
+  fileSize: number;
+  price: number;
+  discountPrice: number | null;
+  effectivePrice: number;
+  addedAt: string | null;
+}
+
+export interface CartSummary {
+  itemCount: number;
+  subtotal: number;
+  discount: number;
+  finalAmount: number;
+}
+
+export interface CartState {
+  items: CartItem[];
+  summary: CartSummary;
+}

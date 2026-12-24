@@ -1,4 +1,5 @@
 import type {
+  CartState,
   FeaturedSeller,
   ProductReview,
   PublicCategory,
@@ -7,7 +8,7 @@ import type {
   PublicProductSort,
 } from "@/lib/marketplace-types";
 import type { ApiEnvelope } from "@/lib/product-types";
-import { api } from "./client";
+import { api, ApiError } from "./client";
 
 export interface BrowsePublicProductsParams {
   q?: string;
@@ -70,6 +71,34 @@ export async function browsePublicProducts(
 export async function getActiveCategories() {
   const response = await api.get<ApiEnvelope<PublicCategory[]>>("/categories");
   return response.data ?? [];
+}
+
+export async function getPublicProduct(id: string): Promise<PublicProduct> {
+  const response = await api.get<ApiEnvelope<PublicProduct>>(
+    `/products/${encodeURIComponent(id)}`,
+  );
+  if (!response.data) {
+    throw new ApiError("Product not found.", 404);
+  }
+  return response.data;
+}
+
+export async function getProductReviews(
+  productId: string,
+  limit = 24,
+): Promise<ProductReview[]> {
+  const reviews = await fetchPublicList<ProductReview>(
+    "/reviews/latest",
+    limit,
+  );
+  return reviews.filter((review) => review.productId === productId);
+}
+
+export async function addToCart(productId: string): Promise<CartState> {
+  const response = await api.post<ApiEnvelope<CartState>>("/cart", {
+    productId,
+  });
+  return response.data;
 }
 
 export function getFeaturedProducts(limit = 6) {
