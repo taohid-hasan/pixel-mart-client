@@ -219,3 +219,256 @@ export async function unblockAdminUser(userId: string): Promise<AdminUser> {
   }
   return response.data;
 }
+
+export type AdminSellerApplicationStatus = "pending" | "approved" | "rejected";
+
+export interface AdminSellerApplication {
+  id: string;
+  userId: string;
+  applicantName: string;
+  applicantEmail: string;
+  storeName: string;
+  storeDescription: string;
+  contactInfo: string | Record<string, string>;
+  status: string;
+  reviewNote: string | null;
+  reviewedBy: string | null;
+  reviewedAt: string | null;
+  createdAt: string | null;
+  updatedAt: string | null;
+}
+
+export interface AdminApplicationListParams {
+  page?: number;
+  limit?: number;
+  search?: string;
+  status?: AdminSellerApplicationStatus;
+}
+
+export interface AdminApplicationListMeta {
+  page: number;
+  limit: number;
+  total: number;
+  totalPages: number;
+}
+
+export interface AdminApplicationListPage {
+  items: AdminSellerApplication[];
+  meta: AdminApplicationListMeta;
+}
+
+export async function getAdminApplications(
+  params: AdminApplicationListParams = {},
+): Promise<AdminApplicationListPage> {
+  const page = params.page ?? 1;
+  const limit = params.limit ?? 10;
+  const response = await api.get<ApiEnvelope<AdminSellerApplication[]>>(
+    "/seller-applications",
+    {
+      query: {
+        page,
+        limit,
+        status: params.status,
+        search: params.search?.trim() || undefined,
+      },
+    },
+  );
+  const items = response.data ?? [];
+  const responseMeta = (response.meta ?? {}) as Partial<AdminApplicationListMeta>;
+  const total = toNumber(responseMeta.total, items.length);
+  return {
+    items,
+    meta: {
+      page: toNumber(responseMeta.page, page),
+      limit: toNumber(responseMeta.limit, limit),
+      total,
+      totalPages: Math.max(
+        1,
+        toNumber(responseMeta.totalPages, Math.ceil(total / limit)),
+      ),
+    },
+  };
+}
+
+export async function reviewAdminApplication(
+  applicationId: string,
+  status: Exclude<AdminSellerApplicationStatus, "pending">,
+  reviewNote?: string,
+): Promise<AdminSellerApplication> {
+  const trimmedNote = reviewNote?.trim();
+  const response = await api.patch<ApiEnvelope<AdminSellerApplication>>(
+    `/seller-applications/${encodeURIComponent(applicationId)}/${
+      status === "approved" ? "approve" : "reject"
+    }`,
+    { reviewNote: trimmedNote || undefined },
+  );
+  if (!response.data) {
+    throw new ApiError("The seller application could not be reviewed.", 500);
+  }
+  return response.data;
+}
+
+export type AdminProductStatus =
+  | "pending"
+  | "approved"
+  | "rejected"
+  | "archived";
+
+export interface AdminProductCreator {
+  id: string;
+  name: string;
+  email: string;
+  storeName: string | null;
+}
+
+export interface AdminProduct {
+  id: string;
+  sellerId: string;
+  name: string;
+  category: {
+    id: string;
+    name: string;
+    slug: string;
+  };
+  shortDescription: string;
+  fullDescription: string;
+  thumbnail: string;
+  previewImages: string[];
+  price: number;
+  discountPrice: number | null;
+  tags: string[];
+  fileType: string;
+  fileSize: number;
+  status: string;
+  isFeatured: boolean;
+  salesCount: number;
+  rating: number;
+  reviewCount: number;
+  createdAt: string | null;
+  updatedAt: string | null;
+  hasProductFile: boolean;
+  rejectionReason: string | null;
+  reviewedAt: string | null;
+  archivedAt: string | null;
+  creator?: AdminProductCreator | null;
+  reviewedBy?: string | null;
+}
+
+export interface AdminProductListParams {
+  page?: number;
+  limit?: number;
+  search?: string;
+  status?: AdminProductStatus;
+  category?: string;
+  sellerId?: string;
+}
+
+export interface AdminProductListMeta {
+  page: number;
+  limit: number;
+  total: number;
+  totalPages: number;
+}
+
+export interface AdminProductListPage {
+  items: AdminProduct[];
+  meta: AdminProductListMeta;
+}
+
+export async function getAdminProducts(
+  params: AdminProductListParams = {},
+): Promise<AdminProductListPage> {
+  const page = params.page ?? 1;
+  const limit = params.limit ?? 10;
+  const response = await api.get<ApiEnvelope<AdminProduct[]>>(
+    "/admin/products",
+    {
+      query: {
+        page,
+        limit,
+        search: params.search?.trim() || undefined,
+        status: params.status,
+        category: params.category?.trim() || undefined,
+        sellerId: params.sellerId?.trim() || undefined,
+      },
+    },
+  );
+  const items = response.data ?? [];
+  const responseMeta = (response.meta ?? {}) as Partial<AdminProductListMeta>;
+  const total = toNumber(responseMeta.total, items.length);
+  return {
+    items,
+    meta: {
+      page: toNumber(responseMeta.page, page),
+      limit: toNumber(responseMeta.limit, limit),
+      total,
+      totalPages: Math.max(
+        1,
+        toNumber(responseMeta.totalPages, Math.ceil(total / limit)),
+      ),
+    },
+  };
+}
+
+export async function approveAdminProduct(
+  productId: string,
+  options: { isFeatured?: boolean } = {},
+): Promise<AdminProduct> {
+  const body =
+    typeof options.isFeatured === "boolean"
+      ? { isFeatured: options.isFeatured }
+      : {};
+  const response = await api.patch<ApiEnvelope<AdminProduct>>(
+    `/admin/products/${encodeURIComponent(productId)}/approve`,
+    body,
+  );
+  if (!response.data) {
+    throw new ApiError("The product could not be approved.", 500);
+  }
+  return response.data;
+}
+
+export async function rejectAdminProduct(
+  productId: string,
+  reason: string,
+): Promise<AdminProduct> {
+  const trimmedReason = reason.trim();
+  if (trimmedReason.length < 3 || trimmedReason.length > 500) {
+    throw new ApiError(
+      "Rejection reason must be between 3 and 500 characters.",
+      400,
+    );
+  }
+  const response = await api.patch<ApiEnvelope<AdminProduct>>(
+    `/admin/products/${encodeURIComponent(productId)}/reject`,
+    { reason: trimmedReason },
+  );
+  if (!response.data) {
+    throw new ApiError("The product could not be rejected.", 500);
+  }
+  return response.data;
+}
+
+export async function archiveAdminProduct(
+  productId: string,
+): Promise<AdminProduct> {
+  const response = await api.patch<ApiEnvelope<AdminProduct>>(
+    `/admin/products/${encodeURIComponent(productId)}/archive`,
+  );
+  if (!response.data) {
+    throw new ApiError("The product could not be archived.", 500);
+  }
+  return response.data;
+}
+
+export async function deleteAdminProduct(
+  productId: string,
+): Promise<{ deletedProductId: string }> {
+  const response = await api.delete<
+    ApiEnvelope<{ deletedProductId: string }>
+  >(`/admin/products/${encodeURIComponent(productId)}`);
+  if (!response.data) {
+    throw new ApiError("The product could not be deleted.", 500);
+  }
+  return response.data;
+}
