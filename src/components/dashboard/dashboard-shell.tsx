@@ -16,6 +16,7 @@ import {
   ShoppingBag,
   Store,
   UserRound,
+  Users,
   Wallet,
 } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -124,6 +125,7 @@ const ROLE_MENUS: Record<string, NavSection[]> = {
       title: "Administration",
       items: [
         { href: "/admin", label: "Overview", icon: LayoutDashboard },
+        { href: "/admin/users", label: "Users", icon: Users },
         {
           href: "/admin/applications",
           label: "Seller Applications",
@@ -162,6 +164,7 @@ const PAGE_TITLES: Record<string, string> = {
   "/seller/reviews": "Reviews",
   "/seller/profile": "Profile",
   "/admin": "Admin Dashboard",
+  "/admin/users": "Users",
   "/admin/applications": "Seller Applications",
   "/admin/products": "Product Approvals",
   "/profile": "Profile",

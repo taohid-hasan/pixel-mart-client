@@ -1,0 +1,221 @@
+import type { ApiEnvelope } from "@/lib/product-types";
+import { api, ApiError } from "./client";
+
+export type AdminRole = "buyer" | "seller" | "admin";
+export type AdminUserStatus = "active" | "blocked";
+
+export interface AdminUser {
+  id: string;
+  name: string;
+  email: string;
+  image: string | null;
+  role: string;
+  status: string;
+  phone: string | null;
+  bio: string | null;
+  emailVerified: boolean;
+  totalSales: number;
+  totalEarnings: number;
+  createdAt: string | null;
+  updatedAt: string | null;
+}
+
+export interface AdminProductCounts {
+  products: number;
+  pending: number;
+  approved: number;
+  rejected: number;
+  archived: number;
+}
+
+export interface AdminMonthlyRevenuePoint {
+  month: string;
+  orders: number;
+  revenue: number;
+  platformCommission: number;
+  sellerEarnings: number;
+}
+
+export interface AdminRegistrationPoint {
+  month: string;
+  count: number;
+  buyers: number;
+  sellers: number;
+}
+
+export interface AdminCategoryDistributionPoint {
+  slug: string;
+  name: string;
+  count: number;
+  approvedCount: number;
+}
+
+export interface AdminAnalytics {
+  users: number;
+  sellers: number;
+  buyers: number;
+  admins: number;
+  blockedUsers: number;
+  products: number;
+  pending: number;
+  productCounts: AdminProductCounts;
+  orders: number;
+  revenue: number;
+  platformCommission: number;
+  sellerEarnings: number;
+  monthlyRevenue: AdminMonthlyRevenuePoint[];
+  registrations: AdminRegistrationPoint[];
+  categoryDistribution: AdminCategoryDistributionPoint[];
+}
+
+export interface AdminAnalyticsParams {
+  months?: number;
+  limit?: number;
+}
+
+function toNumber(value: unknown, fallback = 0) {
+  const numeric = Number(value);
+  return Number.isFinite(numeric) ? numeric : fallback;
+}
+
+export async function getAdminAnalytics(
+  params: AdminAnalyticsParams = {},
+): Promise<AdminAnalytics> {
+  const months = params.months ?? 12;
+  const response = await api.get<ApiEnvelope<AdminAnalytics>>(
+    "/admin/analytics",
+    {
+      query: {
+        months,
+        limit: params.limit,
+      },
+    },
+  );
+  const data = response.data;
+  if (!data) {
+    throw new ApiError("Could not load admin analytics.", 500);
+  }
+
+  const counts = data.productCounts ?? {
+    products: 0,
+    pending: 0,
+    approved: 0,
+    rejected: 0,
+    archived: 0,
+  };
+
+  return {
+    users: toNumber(data.users),
+    sellers: toNumber(data.sellers),
+    buyers: toNumber(data.buyers),
+    admins: toNumber(data.admins),
+    blockedUsers: toNumber(data.blockedUsers),
+    products: toNumber(data.products),
+    pending: toNumber(data.pending),
+    productCounts: {
+      products: toNumber(counts.products),
+      pending: toNumber(counts.pending),
+      approved: toNumber(counts.approved),
+      rejected: toNumber(counts.rejected),
+      archived: toNumber(counts.archived),
+    },
+    orders: toNumber(data.orders),
+    revenue: toNumber(data.revenue),
+    platformCommission: toNumber(data.platformCommission),
+    sellerEarnings: toNumber(data.sellerEarnings),
+    monthlyRevenue: Array.isArray(data.monthlyRevenue)
+      ? data.monthlyRevenue
+      : [],
+    registrations: Array.isArray(data.registrations)
+      ? data.registrations
+      : [],
+    categoryDistribution: Array.isArray(data.categoryDistribution)
+      ? data.categoryDistribution
+      : [],
+  };
+}
+
+export interface AdminUserListParams {
+  page?: number;
+  limit?: number;
+  search?: string;
+  role?: AdminRole;
+  status?: AdminUserStatus;
+}
+
+export interface AdminUserListMeta {
+  page: number;
+  limit: number;
+  total: number;
+  totalPages: number;
+}
+
+export interface AdminUserListPage {
+  items: AdminUser[];
+  meta: AdminUserListMeta;
+}
+
+export async function getAdminUsers(
+  params: AdminUserListParams = {},
+): Promise<AdminUserListPage> {
+  const page = params.page ?? 1;
+  const limit = params.limit ?? 10;
+  const response = await api.get<ApiEnvelope<AdminUser[]>>("/admin/users", {
+    query: {
+      page,
+      limit,
+      search: params.search?.trim() || undefined,
+      role: params.role,
+      status: params.status,
+    },
+  });
+  const items = response.data ?? [];
+  const responseMeta = (response.meta ?? {}) as Partial<AdminUserListMeta>;
+  const total = toNumber(responseMeta.total, items.length);
+  return {
+    items,
+    meta: {
+      page: toNumber(responseMeta.page, page),
+      limit: toNumber(responseMeta.limit, limit),
+      total,
+      totalPages: Math.max(
+        1,
+        toNumber(responseMeta.totalPages, Math.ceil(total / limit)),
+      ),
+    },
+  };
+}
+
+export async function updateAdminUserRole(
+  userId: string,
+  role: AdminRole,
+): Promise<AdminUser> {
+  const response = await api.patch<ApiEnvelope<AdminUser>>(
+    `/admin/users/${encodeURIComponent(userId)}/role`,
+    { role },
+  );
+  if (!response.data) {
+    throw new ApiError("The user role could not be updated.", 500);
+  }
+  return response.data;
+}
+
+export async function blockAdminUser(userId: string): Promise<AdminUser> {
+  const response = await api.patch<ApiEnvelope<AdminUser>>(
+    `/admin/users/${encodeURIComponent(userId)}/block`,
+  );
+  if (!response.data) {
+    throw new ApiError("The user could not be blocked.", 500);
+  }
+  return response.data;
+}
+
+export async function unblockAdminUser(userId: string): Promise<AdminUser> {
+  const response = await api.patch<ApiEnvelope<AdminUser>>(
+    `/admin/users/${encodeURIComponent(userId)}/unblock`,
+  );
+  if (!response.data) {
+    throw new ApiError("The user could not be unblocked.", 500);
+  }
+  return response.data;
+}
