@@ -12,9 +12,11 @@ import {
   MessageSquare,
   Package,
   PackageCheck,
+  ReceiptText,
   ShoppingBag,
   Store,
   UserRound,
+  Wallet,
 } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -101,11 +103,20 @@ const ROLE_MENUS: Record<string, NavSection[]> = {
       items: [
         { href: "/seller", label: "Overview", icon: LayoutDashboard },
         { href: "/seller/products", label: "My Products", icon: Package },
+        { href: "/seller/sales", label: "Sales", icon: ReceiptText },
+        { href: "/seller/earnings", label: "Earnings", icon: Wallet },
+        {
+          href: "/seller/reviews",
+          label: "Reviews",
+          icon: MessageSquare,
+        },
       ],
     },
     {
       title: "Account",
-      items: [{ href: "/profile", label: "Profile", icon: UserRound }],
+      items: [
+        { href: "/seller/profile", label: "Profile", icon: UserRound },
+      ],
     },
   ],
   admin: [
@@ -146,6 +157,10 @@ const PAGE_TITLES: Record<string, string> = {
   "/seller": "Seller Dashboard",
   "/seller/products": "My Products",
   "/seller/products/new": "Add Product",
+  "/seller/sales": "Sales",
+  "/seller/earnings": "Earnings",
+  "/seller/reviews": "Reviews",
+  "/seller/profile": "Profile",
   "/admin": "Admin Dashboard",
   "/admin/applications": "Seller Applications",
   "/admin/products": "Product Approvals",

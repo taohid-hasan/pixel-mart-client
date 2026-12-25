@@ -16,7 +16,10 @@ export function getProfilePath(
   user?: { role?: string | null } | null,
 ): string {
   const role = (user?.role ?? "buyer").toLowerCase();
-  if (role === "seller" || role === "admin") {
+  if (role === "seller") {
+    return "/seller/profile";
+  }
+  if (role === "admin") {
     return "/profile";
   }
   return "/dashboard/buyer/profile";
