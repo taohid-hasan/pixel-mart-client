@@ -14,7 +14,11 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { getDashboardPath, useAuth } from "@/components/providers/auth-provider";
+import {
+  getDashboardPath,
+  getProfilePath,
+  useAuth,
+} from "@/components/providers/auth-provider";
 import { cn } from "@/lib/utils";
 
 const navLinks = [
@@ -34,6 +38,7 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
 
   const dashboardHref = getDashboardPath(user);
+  const profileHref = getProfilePath(user);
   const isBuyer =
     Boolean(user) &&
     (user?.role ?? "buyer").toLowerCase() === "buyer";
@@ -85,7 +90,7 @@ export function Navbar() {
                   Cart
                 </Button>
               ) : null}
-              <Button variant="ghost" size="sm" render={<Link href="/profile" />}>
+              <Button variant="ghost" size="sm" render={<Link href={profileHref} />}>
                 <UserRound aria-hidden="true" />
                 Profile
               </Button>
@@ -190,7 +195,7 @@ export function Navbar() {
                       <Button
                         variant="ghost"
                         className="w-full"
-                        render={<Link href="/profile" />}
+                        render={<Link href={profileHref} />}
                       />
                     }
                   >

@@ -160,7 +160,7 @@ export function PaymentSuccessView() {
         }
       >
         <div className="flex flex-col gap-2">
-          <Button render={<Link href="/dashboard" />}>
+          <Button render={<Link href="/dashboard/buyer" />}>
             <LayoutDashboard aria-hidden="true" />
             Go to dashboard
           </Button>
@@ -209,7 +209,7 @@ export function PaymentSuccessView() {
               Sign in again
             </Button>
           ) : (
-            <Button variant="outline" render={<Link href="/dashboard" />}>
+            <Button variant="outline" render={<Link href="/dashboard/buyer" />}>
               <LayoutDashboard aria-hidden="true" />
               Go to dashboard
             </Button>
@@ -268,7 +268,7 @@ export function PaymentSuccessView() {
           </div>
         ) : null}
         <div className="flex flex-col gap-2">
-          <Button render={<Link href="/dashboard" />}>
+          <Button render={<Link href="/dashboard/buyer" />}>
             <LayoutDashboard aria-hidden="true" />
             Go to dashboard
           </Button>
@@ -298,7 +298,7 @@ export function PaymentSuccessView() {
             <RefreshCw aria-hidden="true" />
             Check status again
           </Button>
-          <Button variant="outline" render={<Link href="/dashboard" />}>
+          <Button variant="outline" render={<Link href="/dashboard/buyer" />}>
             <LayoutDashboard aria-hidden="true" />
             Go to dashboard
           </Button>
@@ -369,7 +369,7 @@ export function PaymentSuccessView() {
           <RefreshCw aria-hidden="true" />
           Check status again
         </Button>
-        <Button variant="outline" render={<Link href="/dashboard" />}>
+        <Button variant="outline" render={<Link href="/dashboard/buyer" />}>
           <LayoutDashboard aria-hidden="true" />
           Go to dashboard
         </Button>

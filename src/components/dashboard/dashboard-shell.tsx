@@ -9,6 +9,7 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
+  MessageSquare,
   Package,
   PackageCheck,
   ShoppingBag,
@@ -36,7 +37,11 @@ import {
 } from "@/components/ui/sheet";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Spinner } from "@/components/ui/spinner";
-import { getDashboardPath, useAuth } from "@/components/providers/auth-provider";
+import {
+  getDashboardPath,
+  getProfilePath,
+  useAuth,
+} from "@/components/providers/auth-provider";
 import { cn } from "@/lib/utils";
 
 interface NavItem {
@@ -61,14 +66,33 @@ const ROLE_MENUS: Record<string, NavSection[]> = {
     {
       title: "Shopping",
       items: [
-        { href: "/dashboard", label: "Overview", icon: LayoutDashboard },
-        { href: "/dashboard/orders", label: "My Orders", icon: Package },
+        {
+          href: "/dashboard/buyer",
+          label: "Overview",
+          icon: LayoutDashboard,
+        },
+        {
+          href: "/dashboard/buyer/purchases",
+          label: "My Purchases",
+          icon: Package,
+        },
+        {
+          href: "/dashboard/buyer/reviews",
+          label: "My Reviews",
+          icon: MessageSquare,
+        },
         { href: "/become-seller", label: "Become a Seller", icon: Store },
       ],
     },
     {
       title: "Account",
-      items: [{ href: "/profile", label: "Profile", icon: UserRound }],
+      items: [
+        {
+          href: "/dashboard/buyer/profile",
+          label: "Profile",
+          icon: UserRound,
+        },
+      ],
     },
   ],
   seller: [
@@ -108,11 +132,17 @@ const ROLE_MENUS: Record<string, NavSection[]> = {
   ],
 };
 
-const OVERVIEW_PATHS = new Set(["/dashboard", "/seller", "/admin"]);
+const OVERVIEW_PATHS = new Set([
+  "/dashboard/buyer",
+  "/seller",
+  "/admin",
+]);
 
 const PAGE_TITLES: Record<string, string> = {
-  "/dashboard": "Dashboard",
-  "/dashboard/orders": "My Orders",
+  "/dashboard/buyer": "Overview",
+  "/dashboard/buyer/purchases": "My Purchases",
+  "/dashboard/buyer/reviews": "My Reviews",
+  "/dashboard/buyer/profile": "Profile",
   "/seller": "Seller Dashboard",
   "/seller/products": "My Products",
   "/seller/products/new": "Add Product",
@@ -345,7 +375,9 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
               </DropdownMenuGroup>
               <DropdownMenuSeparator />
               <DropdownMenuGroup>
-                <DropdownMenuItem onClick={() => router.push("/profile")}>
+                <DropdownMenuItem
+                  onClick={() => router.push(getProfilePath(user))}
+                >
                   <UserRound aria-hidden="true" />
                   Profile
                 </DropdownMenuItem>

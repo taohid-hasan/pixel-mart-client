@@ -70,6 +70,7 @@ export interface FeaturedSeller {
 export interface ProductReview {
   id: string;
   productId: string;
+  buyerId?: string;
   rating: number;
   comment: string;
   product: {

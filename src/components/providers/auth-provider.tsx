@@ -4,7 +4,7 @@ import * as React from "react";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
 import { toast } from "@/components/ui/toast";
-import { getDashboardPath } from "@/lib/auth-redirect";
+import { getDashboardPath, getProfilePath } from "@/lib/auth-redirect";
 import type { AuthUser } from "@/lib/auth-user";
 
 interface AuthContextValue {
@@ -126,4 +126,4 @@ export function useAuth() {
   return context;
 }
 
-export { getDashboardPath };
+export { getDashboardPath, getProfilePath };
