@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import {
   ClipboardList,
+  CreditCard,
   Home,
   LayoutDashboard,
   LogOut,
@@ -14,6 +15,7 @@ import {
   PackageCheck,
   ReceiptText,
   ShoppingBag,
+  Star,
   Store,
   UserRound,
   Users,
@@ -136,6 +138,9 @@ const ROLE_MENUS: Record<string, NavSection[]> = {
           label: "Product Approvals",
           icon: PackageCheck,
         },
+        { href: "/admin/orders", label: "Orders", icon: ReceiptText },
+        { href: "/admin/payments", label: "Payments", icon: CreditCard },
+        { href: "/admin/reviews", label: "Reviews", icon: Star },
       ],
     },
     {
@@ -167,6 +172,9 @@ const PAGE_TITLES: Record<string, string> = {
   "/admin/users": "Users",
   "/admin/applications": "Seller Applications",
   "/admin/products": "Product Approvals",
+  "/admin/orders": "Orders",
+  "/admin/payments": "Payments",
+  "/admin/reviews": "Reviews",
   "/profile": "Profile",
 };
 

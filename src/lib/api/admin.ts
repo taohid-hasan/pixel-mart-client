@@ -1,3 +1,4 @@
+import type { Order } from "@/lib/marketplace-types";
 import type { ApiEnvelope } from "@/lib/product-types";
 import { api, ApiError } from "./client";
 
@@ -469,6 +470,237 @@ export async function deleteAdminProduct(
   >(`/admin/products/${encodeURIComponent(productId)}`);
   if (!response.data) {
     throw new ApiError("The product could not be deleted.", 500);
+  }
+  return response.data;
+}
+
+export interface AdminListMeta {
+  page: number;
+  limit: number;
+  total: number;
+  totalPages: number;
+}
+
+function normalizeAdminListMeta(
+  rawMeta: unknown,
+  fallbackPage: number,
+  fallbackLimit: number,
+  fallbackTotal: number,
+): AdminListMeta {
+  const meta = (rawMeta ?? {}) as Partial<AdminListMeta>;
+  const total = toNumber(meta.total, fallbackTotal);
+  return {
+    page: toNumber(meta.page, fallbackPage),
+    limit: toNumber(meta.limit, fallbackLimit),
+    total,
+    totalPages: Math.max(
+      1,
+      toNumber(meta.totalPages, Math.ceil(total / fallbackLimit)),
+    ),
+  };
+}
+
+export interface AdminOrderBuyer {
+  id: string;
+  name: string;
+  email: string;
+}
+
+export interface AdminOrder extends Order {
+  buyer: AdminOrderBuyer | null;
+}
+
+export interface AdminOrderListParams {
+  page?: number;
+  limit?: number;
+  search?: string;
+  status?: Order["status"];
+}
+
+export interface AdminOrderListPage {
+  items: AdminOrder[];
+  meta: AdminListMeta;
+}
+
+export async function getAdminOrders(
+  params: AdminOrderListParams = {},
+): Promise<AdminOrderListPage> {
+  const page = params.page ?? 1;
+  const limit = params.limit ?? 10;
+  const response = await api.get<ApiEnvelope<AdminOrder[]>>(
+    "/admin/orders",
+    {
+      query: {
+        page,
+        limit,
+        search: params.search?.trim() || undefined,
+        status: params.status,
+      },
+    },
+  );
+  const items = response.data ?? [];
+  return {
+    items,
+    meta: normalizeAdminListMeta(response.meta, page, limit, items.length),
+  };
+}
+
+export interface AdminPaymentBuyer {
+  id: string;
+  name: string;
+  email: string;
+}
+
+export interface AdminPaymentValidationDetails {
+  gateway: string;
+  validationId: string | null;
+  bankTranId: string | null;
+  cardType: string | null;
+  cardBrand: string | null;
+  cardIssuer: string | null;
+  cardIssuerCountry: string | null;
+  paidAmount: number;
+  currency: string;
+  validatedAt: string | null;
+}
+
+export interface AdminPayment {
+  orderId: string;
+  transactionId: string;
+  status: string;
+  paymentMethod: string;
+  amount: number;
+  currency: string;
+  buyer: AdminPaymentBuyer | null;
+  validationDetails: AdminPaymentValidationDetails | null;
+  failureReason: string | null;
+  paidAt: string | null;
+  createdAt: string | null;
+}
+
+export interface AdminPaymentListParams {
+  page?: number;
+  limit?: number;
+  search?: string;
+  status?: Order["status"];
+}
+
+export interface AdminPaymentListPage {
+  items: AdminPayment[];
+  meta: AdminListMeta;
+}
+
+export async function getAdminPayments(
+  params: AdminPaymentListParams = {},
+): Promise<AdminPaymentListPage> {
+  const page = params.page ?? 1;
+  const limit = params.limit ?? 10;
+  const response = await api.get<ApiEnvelope<AdminPayment[]>>(
+    "/admin/payments",
+    {
+      query: {
+        page,
+        limit,
+        search: params.search?.trim() || undefined,
+        status: params.status,
+      },
+    },
+  );
+  const items = response.data ?? [];
+  return {
+    items,
+    meta: normalizeAdminListMeta(response.meta, page, limit, items.length),
+  };
+}
+
+export interface AdminReviewProduct {
+  id: string;
+  name: string;
+  thumbnail: string | null;
+}
+
+export interface AdminReviewReviewer {
+  id: string;
+  name: string;
+  image: string | null;
+}
+
+export interface AdminReview {
+  id: string;
+  productId: string;
+  sellerId: string | null;
+  buyerId: string;
+  rating: number;
+  comment: string;
+  product: AdminReviewProduct | null;
+  reviewer: AdminReviewReviewer;
+  createdAt: string | null;
+  updatedAt: string | null;
+}
+
+export interface AdminReviewListParams {
+  page?: number;
+  limit?: number;
+  search?: string;
+  rating?: number;
+  productId?: string;
+}
+
+export interface AdminReviewListPage {
+  items: AdminReview[];
+  meta: AdminListMeta;
+}
+
+export async function getAdminReviews(
+  params: AdminReviewListParams = {},
+): Promise<AdminReviewListPage> {
+  const page = params.page ?? 1;
+  const limit = params.limit ?? 10;
+  const response = await api.get<ApiEnvelope<AdminReview[]>>(
+    "/admin/reviews",
+    {
+      query: {
+        page,
+        limit,
+        search: params.search?.trim() || undefined,
+        rating: params.rating,
+        productId: params.productId || undefined,
+      },
+    },
+  );
+  const items = response.data ?? [];
+  return {
+    items,
+    meta: normalizeAdminListMeta(response.meta, page, limit, items.length),
+  };
+}
+
+export interface AdminReviewDeleteResult {
+  deletedReviewId: string;
+  productId: string;
+  reason: string;
+  moderatedAt: string | null;
+  rating: number;
+  reviewCount: number;
+}
+
+export async function deleteAdminReview(
+  reviewId: string,
+  reason: string,
+): Promise<AdminReviewDeleteResult> {
+  const trimmedReason = reason.trim();
+  if (trimmedReason.length < 3 || trimmedReason.length > 500) {
+    throw new ApiError(
+      "Moderation reason must be between 3 and 500 characters.",
+      400,
+    );
+  }
+  const response = await api.delete<ApiEnvelope<AdminReviewDeleteResult>>(
+    `/admin/reviews/${encodeURIComponent(reviewId)}`,
+    { body: { reason: trimmedReason } },
+  );
+  if (!response.data) {
+    throw new ApiError("The review could not be deleted.", 500);
   }
   return response.data;
 }
