@@ -13,10 +13,10 @@ interface SessionPayload {
   session?: { expiresAt?: string | Date };
 }
 
-const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000").replace(
-  /\/+$/,
-  "",
-);
+const API_URL = (
+  process.env.NEXT_PUBLIC_API_URL?.trim() || "http://localhost:5000"
+).replace(/\/+$/, "");
+const SESSION_TIMEOUT_MS = 8000;
 
 const ALL_ROLES: Role[] = ["buyer", "seller", "admin"];
 
@@ -37,10 +37,24 @@ function getRequiredRoles(pathname: string): Role[] | null {
 }
 
 function clearAuthCookies(request: NextRequest, response: NextResponse) {
+  const isHttps = request.nextUrl.protocol === "https:";
+
   for (const cookie of request.cookies.getAll()) {
-    if (cookie.name.includes("better-auth")) {
-      response.cookies.delete(cookie.name);
-    }
+    if (!cookie.name.includes("better-auth")) continue;
+
+    const needsSecurePrefix =
+      cookie.name.startsWith("__Secure-") || cookie.name.startsWith("__Host-");
+
+    response.cookies.set({
+      name: cookie.name,
+      value: "",
+      path: "/",
+      expires: new Date(0),
+      maxAge: 0,
+      httpOnly: true,
+      sameSite: "lax",
+      secure: isHttps || needsSecurePrefix,
+    });
   }
   return response;
 }
@@ -57,6 +71,7 @@ async function fetchSession(request: NextRequest): Promise<SessionPayload | null
         accept: "application/json",
       },
       cache: "no-store",
+      signal: AbortSignal.timeout(SESSION_TIMEOUT_MS),
     });
 
     if (!response.ok) return null;

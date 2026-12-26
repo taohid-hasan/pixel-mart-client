@@ -15,9 +15,15 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const appUrl = (
+  process.env.NEXT_PUBLIC_APP_URL?.trim() || "http://localhost:3000"
+).replace(/\/+$/, "");
+
 export const metadata: Metadata = {
+  metadataBase: new URL(appUrl),
   title: "PixelMart",
-  description: "Shop gadgets and accessories at PixelMart.",
+  description:
+    "Discover UI kits, icons, templates, fonts, and code from independent creators on PixelMart.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
