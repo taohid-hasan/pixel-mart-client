@@ -11,6 +11,11 @@ const shopLinks = [
   { href: "/become-seller", label: "Become a Seller" },
 ];
 
+const companyLinks = [
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+];
+
 const accountLinks = [
   { href: "/login", label: "Login" },
   { href: "/register", label: "Register" },
@@ -74,7 +79,7 @@ const socials = [
 export function Footer() {
   return (
     <footer className="mt-auto border-t bg-muted/40">
-      <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-2 lg:grid-cols-4">
+      <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-2 lg:grid-cols-5">
         <div className="flex flex-col gap-4">
           <Link
             href="/"
@@ -111,6 +116,24 @@ export function Footer() {
           </h2>
           <ul className="flex flex-col gap-2">
             {shopLinks.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="flex flex-col gap-3">
+          <h2 className="text-sm font-semibold uppercase tracking-wide text-foreground">
+            Company
+          </h2>
+          <ul className="flex flex-col gap-2">
+            {companyLinks.map((link) => (
               <li key={link.href}>
                 <Link
                   href={link.href}
