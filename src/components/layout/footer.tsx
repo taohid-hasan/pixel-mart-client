@@ -7,6 +7,7 @@ import { Separator } from "@/components/ui/separator";
 const shopLinks = [
   { href: "/", label: "Home" },
   { href: "/products", label: "Explore Products" },
+  { href: "/recommendations", label: "AI Recommendations" },
   { href: "/become-seller", label: "Become a Seller" },
 ];
 

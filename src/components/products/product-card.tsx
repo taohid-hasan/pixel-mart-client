@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ImageOff, Star } from "lucide-react";
+import { ImageOff, Sparkles, Star } from "lucide-react";
 import { HoverLift } from "@/components/motion/hover-lift";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -18,9 +18,10 @@ function getInitials(value: string) {
 interface ProductCardProps {
   product: PublicProduct;
   className?: string;
+  reason?: string;
 }
 
-export function ProductCard({ product, className }: ProductCardProps) {
+export function ProductCard({ product, className, reason }: ProductCardProps) {
   const creator = product.creator;
   const creatorName =
     creator?.storeName || creator?.name || "PixelMart creator";
@@ -90,6 +91,21 @@ export function ProductCard({ product, className }: ProductCardProps) {
               {product.shortDescription || "Digital asset from PixelMart."}
             </p>
           </div>
+
+          {reason ? (
+            <div className="flex items-start gap-2 rounded-lg border border-primary/20 bg-primary/5 p-2.5 text-xs leading-5 text-muted-foreground">
+              <Sparkles
+                className="mt-0.5 size-3.5 shrink-0 text-primary"
+                aria-hidden="true"
+              />
+              <p className="min-w-0 break-words">
+                <span className="font-medium text-foreground">
+                  Why it fits:{" "}
+                </span>
+                {reason}
+              </p>
+            </div>
+          ) : null}
 
           <div className="flex min-w-0 items-center gap-2">
             <Avatar size="sm">

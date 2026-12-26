@@ -105,6 +105,12 @@ export {
   type UserProfile,
 } from "./profile";
 export {
+  getRecommendations,
+  type RecommendationMeta,
+  type RecommendationProduct,
+  type RecommendationResult,
+} from "./recommendations";
+export {
   getPublicSellerProfile,
   getSellerAnalytics,
   getSellerProducts,

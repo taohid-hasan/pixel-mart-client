@@ -1,7 +1,13 @@
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 
-export function ProductCardSkeleton() {
+interface ProductCardSkeletonProps {
+  showReason?: boolean;
+}
+
+export function ProductCardSkeleton({
+  showReason = false,
+}: ProductCardSkeletonProps = {}) {
   return (
     <Card className="h-full gap-0 overflow-hidden py-0">
       <Skeleton className="aspect-[16/10] w-full rounded-none" />
@@ -14,6 +20,7 @@ export function ProductCardSkeleton() {
           <Skeleton className="h-4 w-full" />
           <Skeleton className="h-4 w-4/5" />
         </div>
+        {showReason ? <Skeleton className="h-16 w-full rounded-lg" /> : null}
         <div className="flex items-center gap-2">
           <Skeleton className="size-6 rounded-full" />
           <Skeleton className="h-3.5 w-24" />
