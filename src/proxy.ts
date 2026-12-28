@@ -13,9 +13,10 @@ interface SessionPayload {
   session?: { expiresAt?: string | Date };
 }
 
-const API_URL = (
-  process.env.NEXT_PUBLIC_API_URL?.trim() || "http://localhost:5000"
-).replace(/\/+$/, "");
+const API_URL = (process.env.NEXT_PUBLIC_API_URL?.trim() || "http://localhost:5000")
+  .replace(/\/+$/, "")
+  .replace(/\/api$/i, "")
+  .replace(/\/+$/, "");
 const SESSION_TIMEOUT_MS = 8000;
 
 const ALL_ROLES: Role[] = ["buyer", "seller", "admin"];

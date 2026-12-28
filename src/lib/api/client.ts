@@ -49,8 +49,18 @@ async function parseResponse(response: Response) {
   if (response.status === 204) return undefined;
   const text = await response.text();
   if (!text) return undefined;
-  const contentType = response.headers.get("content-type") ?? "";
-  if (contentType.includes("application/json")) {
+  const contentType = (response.headers.get("content-type") ?? "").toLowerCase();
+  const trimmed = text.trim();
+  const looksLikeJson =
+    trimmed.startsWith("{") ||
+    trimmed.startsWith("[") ||
+    (trimmed.startsWith('"') && trimmed.endsWith('"'));
+
+  if (
+    contentType.includes("application/json") ||
+    contentType.includes("+json") ||
+    looksLikeJson
+  ) {
     try {
       return JSON.parse(text);
     } catch {

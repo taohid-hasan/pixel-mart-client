@@ -1,6 +1,18 @@
 import type { NextConfig } from "next";
 
-const configuredApiUrl = process.env.NEXT_PUBLIC_API_URL?.trim();
+function normalizeApiBaseUrl(value: string | undefined) {
+  const trimmed = value?.trim();
+  if (!trimmed) return "";
+
+  return trimmed
+    .replace(/\/+$/, "")
+    .replace(/\/api$/i, "")
+    .replace(/\/+$/, "");
+}
+
+const configuredApiUrl = normalizeApiBaseUrl(
+  process.env.NEXT_PUBLIC_API_URL,
+);
 
 if (process.env.VERCEL && !configuredApiUrl) {
   throw new Error(
@@ -8,10 +20,7 @@ if (process.env.VERCEL && !configuredApiUrl) {
   );
 }
 
-const apiUrl = (configuredApiUrl || "http://localhost:5000").replace(
-  /\/+$/,
-  "",
-);
+const apiUrl = configuredApiUrl || "http://localhost:5000";
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
@@ -29,7 +38,7 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/api/:path*",
-        destination: `${apiUrl.replace(/\/$/, "")}/api/:path*`,
+        destination: `${apiUrl}/api/:path*`,
       },
     ];
   },

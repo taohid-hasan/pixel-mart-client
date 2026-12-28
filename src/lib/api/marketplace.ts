@@ -37,6 +37,18 @@ async function fetchPublicList<T>(path: string, limit: number) {
   return response.data ?? [];
 }
 
+function unwrapList<T>(payload: unknown, label: string): T[] {
+  if (Array.isArray(payload)) return payload as T[];
+  if (
+    payload &&
+    typeof payload === "object" &&
+    Array.isArray((payload as { data?: unknown }).data)
+  ) {
+    return (payload as { data: T[] }).data;
+  }
+  throw new ApiError(`Unexpected ${label} response from the server.`, 502);
+}
+
 export async function browsePublicProducts(
   params: BrowsePublicProductsParams = {},
 ): Promise<PublicProductPage> {
@@ -55,7 +67,7 @@ export async function browsePublicProducts(
       limit,
     },
   });
-  const items = response.data ?? [];
+  const items = unwrapList<PublicProduct>(response, "products");
   const responseMeta = (response.meta ?? {}) as Partial<PublicProductListMeta>;
 
   return {
@@ -73,7 +85,7 @@ export async function browsePublicProducts(
 
 export async function getActiveCategories() {
   const response = await api.get<ApiEnvelope<PublicCategory[]>>("/categories");
-  return response.data ?? [];
+  return unwrapList<PublicCategory>(response, "categories");
 }
 
 export async function getPublicProduct(id: string): Promise<PublicProduct> {
