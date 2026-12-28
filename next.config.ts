@@ -34,6 +34,15 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async redirects() {
+    return [
+      {
+        source: "/products",
+        destination: "/explore",
+        permanent: true,
+      },
+    ];
+  },
   async rewrites() {
     return [
       {
