@@ -77,9 +77,9 @@ function contactToString(contactInfo: string | Record<string, string>) {
 
 const statusStyles: Record<ApplicationStatus, string> = {
   pending:
-    "border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-400",
+    "border-warning/30 bg-warning/10 text-warning-strong",
   approved:
-    "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400",
+    "border-success/30 bg-success/10 text-success-strong",
   rejected:
     "border-destructive/30 bg-destructive/10 text-destructive",
 };
@@ -108,10 +108,10 @@ function ApplicationStatusCard({
             <StatusIcon
               className={
                 application.status === "approved"
-                  ? "size-5 text-emerald-600 dark:text-emerald-400"
+                  ? "size-5 text-success-accent"
                   : application.status === "rejected"
                     ? "size-5 text-destructive"
-                    : "size-5 text-amber-600 dark:text-amber-400"
+                    : "size-5 text-warning-accent"
               }
               aria-hidden="true"
             />
@@ -438,7 +438,7 @@ export default function BecomeSellerPage() {
           <CardHeader>
             <div className="flex items-center gap-2">
               <CheckCircle2
-                className="size-5 text-emerald-600 dark:text-emerald-400"
+                className="size-5 text-success-accent"
                 aria-hidden="true"
               />
               <CardTitle>

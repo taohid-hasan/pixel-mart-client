@@ -137,7 +137,7 @@ export default function HomePage() {
         <section className="relative w-full overflow-hidden border-b bg-muted/25">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,color-mix(in_oklch,var(--border),transparent_55%)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_oklch,var(--border),transparent_55%)_1px,transparent_1px)] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" style={{ backgroundSize: "3rem 3rem" }}
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,color-mix(in_oklch,var(--border),transparent_55%)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_oklch,var(--border),transparent_55%)_1px,transparent_1px)] [mask-image:radial-gradient(ellipse_at_center,var(--foreground)_30%,transparent_75%)]" style={{ backgroundSize: "3rem 3rem" }}
         />
         <div className="relative mx-auto grid w-full max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:py-24">
           <div className="flex flex-col items-start gap-6">

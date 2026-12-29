@@ -2,11 +2,11 @@ import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
 const STATUS_STYLES: Record<string, string> = {
-  paid: "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400",
+  paid: "border-success/30 bg-success/10 text-success-strong",
   completed:
-    "border-sky-500/30 bg-sky-500/10 text-sky-700 dark:text-sky-400",
+    "border-info/30 bg-info/10 text-info-strong",
   pending:
-    "border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-400",
+    "border-warning/30 bg-warning/10 text-warning-strong",
   failed: "border-destructive/30 bg-destructive/10 text-destructive",
   cancelled: "border-border bg-muted text-muted-foreground",
 };

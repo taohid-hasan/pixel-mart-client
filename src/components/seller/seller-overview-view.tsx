@@ -149,14 +149,14 @@ export function SellerOverviewView() {
           description: "Your payout after commission",
           icon: Wallet,
           iconClassName:
-            "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
+            "bg-success/10 text-success-accent",
         },
         {
           label: "Total sales",
           value: analytics.sales.toLocaleString(),
           description: "Paid units across your listings",
           icon: ShoppingBag,
-          iconClassName: "bg-sky-500/10 text-sky-600 dark:text-sky-400",
+          iconClassName: "bg-info/10 text-info-accent",
         },
         {
           label: "Average rating",
@@ -169,7 +169,7 @@ export function SellerOverviewView() {
           } from buyers`,
           icon: Star,
           iconClassName:
-            "bg-amber-500/10 text-amber-600 dark:text-amber-400",
+            "bg-warning/10 text-warning-accent",
         },
       ]
     : [];
@@ -351,7 +351,7 @@ export function SellerOverviewView() {
                   <div className="flex flex-col gap-1 rounded-lg border bg-muted/20 p-3">
                     <dt className="flex items-center gap-1.5 text-xs text-muted-foreground">
                       <CheckCircle2
-                        className="size-3.5 text-emerald-600 dark:text-emerald-400"
+                        className="size-3.5 text-success-accent"
                         aria-hidden="true"
                       />
                       Approved
@@ -363,7 +363,7 @@ export function SellerOverviewView() {
                   <div className="flex flex-col gap-1 rounded-lg border bg-muted/20 p-3">
                     <dt className="flex items-center gap-1.5 text-xs text-muted-foreground">
                       <Clock
-                        className="size-3.5 text-amber-600 dark:text-amber-400"
+                        className="size-3.5 text-warning-accent"
                         aria-hidden="true"
                       />
                       Pending

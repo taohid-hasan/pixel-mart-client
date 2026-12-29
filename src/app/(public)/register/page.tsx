@@ -324,7 +324,7 @@ export function RegisterForm() {
                       className={cn(
                         "flex items-center gap-2 text-xs",
                         passed
-                          ? "text-emerald-600 dark:text-emerald-400"
+                          ? "text-success-accent"
                           : "text-muted-foreground",
                       )}
                     >

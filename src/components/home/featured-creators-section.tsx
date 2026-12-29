@@ -90,7 +90,7 @@ function CreatorCard({ seller }: { seller: FeaturedSeller }) {
               {rating > 0 ? (
                 <>
                   <Star
-                    className="size-3.5 fill-amber-400 text-amber-400"
+                    className="size-3.5 fill-rating text-rating"
                     aria-hidden="true"
                   />
                   {rating.toFixed(1)}

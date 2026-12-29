@@ -140,7 +140,7 @@ export function ProductCard({ product, className, reason }: ProductCardProps) {
               {rating > 0 ? (
                 <span className="flex items-center gap-1 text-xs font-medium">
                   <Star
-                    className="size-3.5 fill-amber-400 text-amber-400"
+                    className="size-3.5 fill-rating text-rating"
                     aria-hidden="true"
                   />
                   {rating.toFixed(1)}

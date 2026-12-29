@@ -194,7 +194,7 @@ export function AdminOverviewView() {
           value: analytics.products.toLocaleString(),
           description: `${analytics.productCounts.approved.toLocaleString()} approved · ${analytics.pending.toLocaleString()} pending review`,
           icon: Package,
-          iconClassName: "bg-sky-500/10 text-sky-600 dark:text-sky-400",
+          iconClassName: "bg-info/10 text-info-accent",
         },
         {
           label: "Paid orders",
@@ -202,7 +202,7 @@ export function AdminOverviewView() {
           description: "Completed payments across all sellers",
           icon: ReceiptText,
           iconClassName:
-            "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
+            "bg-success/10 text-success-accent",
         },
         {
           label: "Platform commission",
@@ -210,7 +210,7 @@ export function AdminOverviewView() {
           description: `From ${formatCurrency(analytics.revenue)} gross revenue`,
           icon: Wallet,
           iconClassName:
-            "bg-amber-500/10 text-amber-600 dark:text-amber-400",
+            "bg-warning/10 text-warning-accent",
         },
       ]
     : [];

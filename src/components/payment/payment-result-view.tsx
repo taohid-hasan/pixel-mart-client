@@ -38,7 +38,7 @@ const STATUS_CONFIG: Record<PaymentResultStatus, StatusConfig> = {
   },
   cancel: {
     icon: <Undo2 className="size-6" aria-hidden="true" />,
-    iconClassName: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
+    iconClassName: "bg-warning/10 text-warning-accent",
     title: "Payment cancelled",
     description:
       "You cancelled the payment before it completed. Your cart is still available, so you can try checkout again.",

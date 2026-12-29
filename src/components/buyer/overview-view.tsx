@@ -228,7 +228,7 @@ export function BuyerOverviewView() {
       description: "Orders ready for download",
       icon: Receipt,
       iconClassName:
-        "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
+        "bg-success/10 text-success-accent",
     },
     {
       label: "Purchased products",
@@ -236,7 +236,7 @@ export function BuyerOverviewView() {
       description: "Unique products in your library",
       icon: Package,
       iconClassName:
-        "bg-sky-500/10 text-sky-600 dark:text-sky-400",
+        "bg-info/10 text-info-accent",
     },
     {
       label: "Total spent",
@@ -244,7 +244,7 @@ export function BuyerOverviewView() {
       description: "Across your paid orders",
       icon: Wallet,
       iconClassName:
-        "bg-amber-500/10 text-amber-600 dark:text-amber-400",
+        "bg-warning/10 text-warning-accent",
     },
   ];
 

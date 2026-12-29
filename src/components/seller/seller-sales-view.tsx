@@ -120,7 +120,7 @@ export function SellerSalesView() {
           value: formatCurrency(analytics.grossRevenue),
           description: "Total paid amount before fees",
           icon: DollarSign,
-          iconClassName: "bg-sky-500/10 text-sky-600 dark:text-sky-400",
+          iconClassName: "bg-info/10 text-info-accent",
         },
         {
           label: "Platform commission",
@@ -128,7 +128,7 @@ export function SellerSalesView() {
           description: "Fees deducted from paid sales",
           icon: Percent,
           iconClassName:
-            "bg-amber-500/10 text-amber-600 dark:text-amber-400",
+            "bg-warning/10 text-warning-accent",
         },
         {
           label: "Net earnings",
@@ -136,7 +136,7 @@ export function SellerSalesView() {
           description: "Your payout after commission",
           icon: Wallet,
           iconClassName:
-            "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
+            "bg-success/10 text-success-accent",
         },
       ]
     : [];

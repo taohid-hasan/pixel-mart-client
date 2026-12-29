@@ -150,7 +150,7 @@ export function PaymentSuccessView() {
     return (
       <PaymentStatusCard
         icon={<AlertTriangle className="size-6" aria-hidden="true" />}
-        iconClassName="bg-amber-500/10 text-amber-600 dark:text-amber-400"
+        iconClassName="bg-warning/10 text-warning-accent"
         title="Order reference missing"
         description="This payment link does not include an order reference, so there is no order to verify."
         details={
@@ -242,7 +242,7 @@ export function PaymentSuccessView() {
     return (
       <PaymentStatusCard
         icon={<CheckCircle2 className="size-6" aria-hidden="true" />}
-        iconClassName="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
+        iconClassName="bg-success/10 text-success-accent"
         title="Payment successful"
         description="We verified your order with PixelMart and your payment is confirmed."
         details={successDetails}
@@ -285,7 +285,7 @@ export function PaymentSuccessView() {
     return (
       <PaymentStatusCard
         icon={<Clock className="size-6" aria-hidden="true" />}
-        iconClassName="bg-amber-500/10 text-amber-600 dark:text-amber-400"
+        iconClassName="bg-warning/10 text-warning-accent"
         title="Payment pending"
         description="We checked your order and final payment confirmation has not arrived yet. If you completed payment, it may take a moment to update."
         details={baseDetails}
@@ -334,7 +334,7 @@ export function PaymentSuccessView() {
     return (
       <PaymentStatusCard
         icon={<Undo2 className="size-6" aria-hidden="true" />}
-        iconClassName="bg-amber-500/10 text-amber-600 dark:text-amber-400"
+        iconClassName="bg-warning/10 text-warning-accent"
         title="Payment cancelled"
         description="We checked this order and the payment was cancelled before it completed. Your cart is still available so you can try again."
         details={baseDetails}
@@ -356,7 +356,7 @@ export function PaymentSuccessView() {
   return (
     <PaymentStatusCard
       icon={<AlertTriangle className="size-6" aria-hidden="true" />}
-      iconClassName="bg-amber-500/10 text-amber-600 dark:text-amber-400"
+      iconClassName="bg-warning/10 text-warning-accent"
       title="Payment status unavailable"
       description="We found your order, but its payment status is not final yet. Please check again in a moment."
       details={[

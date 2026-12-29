@@ -135,7 +135,7 @@ export function SellerEarningsView() {
           description: "Your payout after platform commission",
           icon: Wallet,
           iconClassName:
-            "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
+            "bg-success/10 text-success-accent",
         },
         {
           label: "Gross revenue",
@@ -150,14 +150,14 @@ export function SellerEarningsView() {
           description: "Fees deducted from your sales",
           icon: Percent,
           iconClassName:
-            "bg-amber-500/10 text-amber-600 dark:text-amber-400",
+            "bg-warning/10 text-warning-accent",
         },
         {
           label: "Paid sales",
           value: analytics.sales.toLocaleString(),
           description: "Orders included in earnings",
           icon: ShoppingBag,
-          iconClassName: "bg-sky-500/10 text-sky-600 dark:text-sky-400",
+          iconClassName: "bg-info/10 text-info-accent",
         },
       ]
     : [];
@@ -279,7 +279,7 @@ export function SellerEarningsView() {
                           </span>
                         </div>
                       </TableCell>
-                      <TableCell className="font-medium text-emerald-600 dark:text-emerald-400">
+                      <TableCell className="font-medium text-success-accent">
                         {formatCurrency(entry.sellerEarning)}
                       </TableCell>
                       <TableCell className="text-sm text-muted-foreground">

@@ -24,7 +24,7 @@ export function RatingStars({ rating, className }: RatingStarsProps) {
           className={cn(
             "size-3.5",
             index < filled
-              ? "fill-amber-400 text-amber-400"
+              ? "fill-rating text-rating"
               : "text-muted-foreground/35",
           )}
           aria-hidden="true"

@@ -225,7 +225,7 @@ export function SellerProfileView() {
                     </span>
                     <span className="flex items-center gap-1">
                       <Star
-                        className="size-3.5 fill-amber-400 text-amber-400"
+                        className="size-3.5 fill-rating text-rating"
                         aria-hidden="true"
                       />
                       <strong className="font-semibold text-foreground">

@@ -381,7 +381,7 @@ export function CartView() {
                             <span className="text-sm text-muted-foreground line-through">
                               {formatCurrency(item.price)}
                             </span>
-                            <span className="text-xs font-medium text-emerald-600 dark:text-emerald-400">
+                            <span className="text-xs font-medium text-success-accent">
                               Save{" "}
                               {formatCurrency(item.price - item.effectivePrice)}
                             </span>

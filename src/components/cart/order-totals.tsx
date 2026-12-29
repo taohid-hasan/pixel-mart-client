@@ -23,7 +23,7 @@ export function OrderTotals({ summary }: OrderTotalsProps) {
         <dd
           className={
             discount > 0
-              ? "font-medium text-emerald-600 dark:text-emerald-400"
+              ? "font-medium text-success-accent"
               : "font-medium text-foreground"
           }
         >
