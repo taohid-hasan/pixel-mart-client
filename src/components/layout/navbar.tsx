@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { LayoutDashboard, LogOut, Menu, ShoppingBag, ShoppingCart, UserRound } from "lucide-react";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -79,6 +80,7 @@ export function Navbar() {
         </nav>
 
         <div className="hidden items-center gap-2 md:flex">
+          <ThemeToggle />
           {ready && user ? (
             <>
               {isBuyer ? (
@@ -124,60 +126,113 @@ export function Navbar() {
           ) : null}
         </div>
 
-        <Sheet open={open} onOpenChange={setOpen}>
-          <SheetTrigger
-            render={
-              <Button
-                variant="ghost"
-                size="icon"
-                className="md:hidden"
-                aria-label="Open navigation menu"
-              />
-            }
-          >
-            <Menu aria-hidden="true" />
-          </SheetTrigger>
-          <SheetContent side="right" className="w-72">
-            <SheetHeader>
-              <SheetTitle>PixelMart</SheetTitle>
-              <SheetDescription className="sr-only">
-                Site navigation
-              </SheetDescription>
-            </SheetHeader>
-            <nav className="flex flex-col gap-1 px-4" aria-label="Mobile">
-              {navLinks.map((link) => {
-                const active = isActive(pathname, link.href);
-                return (
-                  <SheetClose
-                    key={link.href}
-                    render={
-                      <Link
-                        href={link.href}
-                        aria-current={active ? "page" : undefined}
-                        className={cn(
-                          "rounded-md px-3 py-2 text-sm font-medium transition-colors",
-                          active
-                            ? "bg-accent text-accent-foreground"
-                            : "text-muted-foreground hover:bg-muted hover:text-foreground",
-                        )}
-                      />
-                    }
-                  >
-                    {link.label}
-                  </SheetClose>
-                );
-              })}
-            </nav>
-            <div className="mt-auto flex flex-col gap-2 border-t p-4">
-              {ready && user ? (
-                <>
-                  <p className="truncate text-sm text-muted-foreground">
-                    Signed in as{" "}
-                    <span className="font-medium text-foreground">
-                      {user.name}
-                    </span>
-                  </p>
-                  {isBuyer ? (
+        <div className="flex items-center gap-1 md:hidden">
+          <ThemeToggle />
+          <Sheet open={open} onOpenChange={setOpen}>
+            <SheetTrigger
+              render={
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="md:hidden"
+                  aria-label="Open navigation menu"
+                />
+              }
+            >
+              <Menu aria-hidden="true" />
+            </SheetTrigger>
+            <SheetContent side="right" className="w-72">
+              <SheetHeader>
+                <SheetTitle>PixelMart</SheetTitle>
+                <SheetDescription className="sr-only">
+                  Site navigation
+                </SheetDescription>
+              </SheetHeader>
+              <nav className="flex flex-col gap-1 px-4" aria-label="Mobile">
+                {navLinks.map((link) => {
+                  const active = isActive(pathname, link.href);
+                  return (
+                    <SheetClose
+                      key={link.href}
+                      render={
+                        <Link
+                          href={link.href}
+                          aria-current={active ? "page" : undefined}
+                          className={cn(
+                            "rounded-md px-3 py-2 text-sm font-medium transition-colors",
+                            active
+                              ? "bg-accent text-accent-foreground"
+                              : "text-muted-foreground hover:bg-muted hover:text-foreground",
+                          )}
+                        />
+                      }
+                    >
+                      {link.label}
+                    </SheetClose>
+                  );
+                })}
+              </nav>
+              <div className="mt-auto flex flex-col gap-2 border-t p-4">
+                {ready && user ? (
+                  <>
+                    <p className="truncate text-sm text-muted-foreground">
+                      Signed in as{" "}
+                      <span className="font-medium text-foreground">
+                        {user.name}
+                      </span>
+                    </p>
+                    {isBuyer ? (
+                      <SheetClose
+                        render={
+                          <Button
+                            variant="ghost"
+                            className="w-full"
+                            render={<Link href="/cart" />}
+                          />
+                        }
+                      >
+                        <ShoppingCart aria-hidden="true" />
+                        Cart
+                      </SheetClose>
+                    ) : null}
+                    <SheetClose
+                      render={
+                        <Button
+                          variant="ghost"
+                          className="w-full"
+                          render={<Link href={profileHref} />}
+                        />
+                      }
+                    >
+                      <UserRound aria-hidden="true" />
+                      Profile
+                    </SheetClose>
+                    <SheetClose
+                      render={
+                        <Button
+                          variant="outline"
+                          className="w-full"
+                          render={<Link href={dashboardHref} />}
+                        />
+                      }
+                    >
+                      <LayoutDashboard aria-hidden="true" />
+                      Dashboard
+                    </SheetClose>
+                    <Button
+                      variant="secondary"
+                      className="w-full"
+                      onClick={() => {
+                        setOpen(false);
+                        logout();
+                      }}
+                    >
+                      <LogOut aria-hidden="true" />
+                      Logout
+                    </Button>
+                  </>
+                ) : ready ? (
+                  <>
                     <SheetClose
                       render={
                         <Button
@@ -190,83 +245,33 @@ export function Navbar() {
                       <ShoppingCart aria-hidden="true" />
                       Cart
                     </SheetClose>
-                  ) : null}
-                  <SheetClose
-                    render={
-                      <Button
-                        variant="ghost"
-                        className="w-full"
-                        render={<Link href={profileHref} />}
-                      />
-                    }
-                  >
-                    <UserRound aria-hidden="true" />
-                    Profile
-                  </SheetClose>
-                  <SheetClose
-                    render={
-                      <Button
-                        variant="outline"
-                        className="w-full"
-                        render={<Link href={dashboardHref} />}
-                      />
-                    }
-                  >
-                    <LayoutDashboard aria-hidden="true" />
-                    Dashboard
-                  </SheetClose>
-                  <Button
-                    variant="secondary"
-                    className="w-full"
-                    onClick={() => {
-                      setOpen(false);
-                      logout();
-                    }}
-                  >
-                    <LogOut aria-hidden="true" />
-                    Logout
-                  </Button>
-                </>
-              ) : ready ? (
-                <>
-                  <SheetClose
-                    render={
-                      <Button
-                        variant="ghost"
-                        className="w-full"
-                        render={<Link href="/cart" />}
-                      />
-                    }
-                  >
-                    <ShoppingCart aria-hidden="true" />
-                    Cart
-                  </SheetClose>
-                  <SheetClose
-                    render={
-                      <Button
-                        variant="outline"
-                        className="w-full"
-                        render={<Link href="/login" />}
-                      />
-                    }
-                  >
-                    Login
-                  </SheetClose>
-                  <SheetClose
-                    render={
-                      <Button
-                        className="w-full"
-                        render={<Link href="/register" />}
-                      />
-                    }
-                  >
-                    Register
-                  </SheetClose>
-                </>
-              ) : null}
-            </div>
-          </SheetContent>
-        </Sheet>
+                    <SheetClose
+                      render={
+                        <Button
+                          variant="outline"
+                          className="w-full"
+                          render={<Link href="/login" />}
+                        />
+                      }
+                    >
+                      Login
+                    </SheetClose>
+                    <SheetClose
+                      render={
+                        <Button
+                          className="w-full"
+                          render={<Link href="/register" />}
+                        />
+                      }
+                    >
+                      Register
+                    </SheetClose>
+                  </>
+                ) : null}
+              </div>
+            </SheetContent>
+          </Sheet>
+        </div>
       </div>
     </header>
   );

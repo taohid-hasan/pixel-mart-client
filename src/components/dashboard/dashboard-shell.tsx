@@ -21,6 +21,7 @@ import {
   Users,
   Wallet,
 } from "lucide-react";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -353,6 +354,8 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
           <h1 className="min-w-0 flex-1 truncate text-lg font-semibold sm:text-xl">
             {title}
           </h1>
+
+          <ThemeToggle />
 
           <DropdownMenu>
             <DropdownMenuTrigger
