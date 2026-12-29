@@ -3,9 +3,9 @@ export function getDashboardPath(
 ): string {
   switch ((user?.role ?? "").toLowerCase()) {
     case "admin":
-      return "/admin";
+      return "/dashboard/admin";
     case "seller":
-      return "/seller";
+      return "/dashboard/seller";
     case "buyer":
     default:
       return "/dashboard/buyer";
@@ -17,7 +17,7 @@ export function getProfilePath(
 ): string {
   const role = (user?.role ?? "buyer").toLowerCase();
   if (role === "seller") {
-    return "/seller/profile";
+    return "/dashboard/seller/profile";
   }
   if (role === "admin") {
     return "/profile";

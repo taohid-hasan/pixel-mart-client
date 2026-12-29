@@ -392,7 +392,7 @@ export function ProductForm({ mode, productId, initial }: ProductFormProps) {
           description: "Your product is pending admin approval.",
           type: "success",
         });
-        router.push("/seller/products");
+        router.push("/dashboard/seller/products");
         router.refresh();
         return;
       }
@@ -446,7 +446,7 @@ export function ProductForm({ mode, productId, initial }: ProductFormProps) {
         description: "Your changes have been saved.",
         type: "success",
       });
-      router.push(`/seller/products/${productId}`);
+      router.push(`/dashboard/seller/products/${productId}`);
       router.refresh();
     } catch (error) {
       toast.add({
@@ -928,7 +928,7 @@ export function ProductForm({ mode, productId, initial }: ProductFormProps) {
           variant="outline"
           disabled={busy}
           onClick={() =>
-            router.push(mode === "edit" && productId ? `/seller/products/${productId}` : "/seller/products")
+            router.push(mode === "edit" && productId ? `/dashboard/seller/products/${productId}` : "/dashboard/seller/products")
           }
         >
           Cancel

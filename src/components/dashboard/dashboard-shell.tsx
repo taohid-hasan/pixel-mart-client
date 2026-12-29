@@ -105,12 +105,12 @@ const ROLE_MENUS: Record<string, NavSection[]> = {
     {
       title: "Seller",
       items: [
-        { href: "/seller", label: "Overview", icon: LayoutDashboard },
-        { href: "/seller/products", label: "My Products", icon: Package },
-        { href: "/seller/sales", label: "Sales", icon: ReceiptText },
-        { href: "/seller/earnings", label: "Earnings", icon: Wallet },
+        { href: "/dashboard/seller", label: "Overview", icon: LayoutDashboard },
+        { href: "/dashboard/seller/products", label: "My Products", icon: Package },
+        { href: "/dashboard/seller/sales", label: "Sales", icon: ReceiptText },
+        { href: "/dashboard/seller/earnings", label: "Earnings", icon: Wallet },
         {
-          href: "/seller/reviews",
+          href: "/dashboard/seller/reviews",
           label: "Reviews",
           icon: MessageSquare,
         },
@@ -119,7 +119,7 @@ const ROLE_MENUS: Record<string, NavSection[]> = {
     {
       title: "Account",
       items: [
-        { href: "/seller/profile", label: "Profile", icon: UserRound },
+        { href: "/dashboard/seller/profile", label: "Profile", icon: UserRound },
       ],
     },
   ],
@@ -127,21 +127,21 @@ const ROLE_MENUS: Record<string, NavSection[]> = {
     {
       title: "Administration",
       items: [
-        { href: "/admin", label: "Overview", icon: LayoutDashboard },
-        { href: "/admin/users", label: "Users", icon: Users },
+        { href: "/dashboard/admin", label: "Overview", icon: LayoutDashboard },
+        { href: "/dashboard/admin/users", label: "Users", icon: Users },
         {
-          href: "/admin/applications",
+          href: "/dashboard/admin/sellers",
           label: "Seller Applications",
           icon: ClipboardList,
         },
         {
-          href: "/admin/products",
+          href: "/dashboard/admin/products",
           label: "Product Approvals",
           icon: PackageCheck,
         },
-        { href: "/admin/orders", label: "Orders", icon: ReceiptText },
-        { href: "/admin/payments", label: "Payments", icon: CreditCard },
-        { href: "/admin/reviews", label: "Reviews", icon: Star },
+        { href: "/dashboard/admin/orders", label: "Orders", icon: ReceiptText },
+        { href: "/dashboard/admin/payments", label: "Payments", icon: CreditCard },
+        { href: "/dashboard/admin/reviews", label: "Reviews", icon: Star },
       ],
     },
     {
@@ -153,8 +153,8 @@ const ROLE_MENUS: Record<string, NavSection[]> = {
 
 const OVERVIEW_PATHS = new Set([
   "/dashboard/buyer",
-  "/seller",
-  "/admin",
+  "/dashboard/seller",
+  "/dashboard/admin",
 ]);
 
 const PAGE_TITLES: Record<string, string> = {
@@ -162,20 +162,20 @@ const PAGE_TITLES: Record<string, string> = {
   "/dashboard/buyer/purchases": "My Purchases",
   "/dashboard/buyer/reviews": "My Reviews",
   "/dashboard/buyer/profile": "Profile",
-  "/seller": "Seller Dashboard",
-  "/seller/products": "My Products",
-  "/seller/products/new": "Add Product",
-  "/seller/sales": "Sales",
-  "/seller/earnings": "Earnings",
-  "/seller/reviews": "Reviews",
-  "/seller/profile": "Profile",
-  "/admin": "Admin Dashboard",
-  "/admin/users": "Users",
-  "/admin/applications": "Seller Applications",
-  "/admin/products": "Product Approvals",
-  "/admin/orders": "Orders",
-  "/admin/payments": "Payments",
-  "/admin/reviews": "Reviews",
+  "/dashboard/seller": "Seller Dashboard",
+  "/dashboard/seller/products": "My Products",
+  "/dashboard/seller/products/add": "Add Product",
+  "/dashboard/seller/sales": "Sales",
+  "/dashboard/seller/earnings": "Earnings",
+  "/dashboard/seller/reviews": "Reviews",
+  "/dashboard/seller/profile": "Profile",
+  "/dashboard/admin": "Admin Dashboard",
+  "/dashboard/admin/users": "Users",
+  "/dashboard/admin/sellers": "Seller Applications",
+  "/dashboard/admin/products": "Product Approvals",
+  "/dashboard/admin/orders": "Orders",
+  "/dashboard/admin/payments": "Payments",
+  "/dashboard/admin/reviews": "Reviews",
   "/profile": "Profile",
 };
 
@@ -185,9 +185,9 @@ function normalizeRole(role?: string) {
 }
 
 function getPageTitle(pathname: string) {
-  if (/^\/seller\/products\/[^/]+\/edit$/.test(pathname)) return "Edit Product";
-  if (/^\/seller\/products\/[^/]+$/.test(pathname)) return "Product Details";
   if (PAGE_TITLES[pathname]) return PAGE_TITLES[pathname];
+  if (/^\/dashboard\/seller\/products\/[^/]+\/edit$/.test(pathname)) return "Edit Product";
+  if (/^\/dashboard\/seller\/products\/[^/]+$/.test(pathname)) return "Product Details";
   const match = Object.keys(PAGE_TITLES)
     .filter((path) => path !== "/" && pathname.startsWith(`${path}/`))
     .sort((a, b) => b.length - a.length)[0];

@@ -197,7 +197,7 @@ function ApplicationStatusCard({
       </CardContent>
       {application.status === "approved" && isSeller ? (
         <CardFooter>
-          <Button render={<Link href="/seller" />}>
+          <Button render={<Link href="/dashboard/seller" />}>
             <LayoutDashboard aria-hidden="true" />
             Go to Seller Dashboard
           </Button>
@@ -451,7 +451,7 @@ export default function BecomeSellerPage() {
             </CardDescription>
           </CardHeader>
           <CardFooter>
-            <Button render={<Link href="/seller" />}>
+            <Button render={<Link href="/dashboard/seller" />}>
               <LayoutDashboard aria-hidden="true" />
               Go to Seller Dashboard
             </Button>

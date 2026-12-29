@@ -22,8 +22,8 @@ const SESSION_TIMEOUT_MS = 8000;
 const ALL_ROLES: Role[] = ["buyer", "seller", "admin"];
 
 const ROUTE_ROLES: Array<{ prefix: string; roles: Role[] }> = [
-  { prefix: "/admin", roles: ["admin"] },
-  { prefix: "/seller", roles: ["seller"] },
+  { prefix: "/dashboard/admin", roles: ["admin"] },
+  { prefix: "/dashboard/seller", roles: ["seller"] },
   { prefix: "/dashboard", roles: ["buyer"] },
   { prefix: "/cart", roles: ["buyer"] },
   { prefix: "/checkout", roles: ["buyer"] },
@@ -131,8 +131,6 @@ export async function proxy(request: NextRequest) {
 export const config = {
   matcher: [
     "/dashboard/:path*",
-    "/seller/:path*",
-    "/admin/:path*",
     "/profile/:path*",
     "/cart/:path*",
     "/checkout/:path*",

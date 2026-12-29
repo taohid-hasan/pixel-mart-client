@@ -223,7 +223,7 @@ export function SellerEarningsView() {
                 </EmptyDescription>
               </EmptyHeader>
               <EmptyContent>
-                <Button render={<Link href="/seller/products" />}>
+                <Button render={<Link href="/dashboard/seller/products" />}>
                   Manage products
                 </Button>
               </EmptyContent>

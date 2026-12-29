@@ -50,7 +50,7 @@ export default function EditSellerProductPage() {
           variant="ghost"
           size="sm"
           className="w-fit"
-          render={<Link href={product ? `/seller/products/${product.id}` : "/seller/products"} />}
+          render={<Link href={product ? `/dashboard/seller/products/${product.id}` : "/dashboard/seller/products"} />}
         >
           <ArrowLeft aria-hidden="true" />
           {product ? "Back to Product" : "Back to My Products"}

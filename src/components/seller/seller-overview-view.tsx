@@ -253,7 +253,7 @@ export function SellerOverviewView() {
                   <Button
                     variant="outline"
                     size="sm"
-                    render={<Link href="/seller/sales" />}
+                    render={<Link href="/dashboard/seller/sales" />}
                   >
                     View sales
                     <ArrowRight aria-hidden="true" />
@@ -277,7 +277,7 @@ export function SellerOverviewView() {
                       <Button
                         variant="outline"
                         size="sm"
-                        render={<Link href="/seller/products" />}
+                        render={<Link href="/dashboard/seller/products" />}
                       >
                         Manage products
                       </Button>
@@ -415,14 +415,14 @@ export function SellerOverviewView() {
                   <Button
                     variant="outline"
                     size="sm"
-                    render={<Link href="/seller/products" />}
+                    render={<Link href="/dashboard/seller/products" />}
                   >
                     Manage products
                   </Button>
                   <Button
                     variant="outline"
                     size="sm"
-                    render={<Link href="/seller/reviews" />}
+                    render={<Link href="/dashboard/seller/reviews" />}
                   >
                     View reviews
                   </Button>

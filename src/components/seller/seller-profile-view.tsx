@@ -256,7 +256,7 @@ export function SellerProfileView() {
                   <Button
                     variant="outline"
                     size="sm"
-                    render={<Link href="/seller/products" />}
+                    render={<Link href="/dashboard/seller/products" />}
                   >
                     Manage products
                   </Button>

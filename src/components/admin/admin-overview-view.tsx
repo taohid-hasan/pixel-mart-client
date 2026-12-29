@@ -314,7 +314,7 @@ export function AdminOverviewView() {
                 <CardContent className="mt-auto">
                   <Button
                     variant="outline"
-                    render={<Link href="/admin/users" />}
+                    render={<Link href="/dashboard/admin/users" />}
                   >
                     Manage users
                     <ArrowRight aria-hidden="true" />
@@ -337,7 +337,7 @@ export function AdminOverviewView() {
                 <CardContent className="mt-auto">
                   <Button
                     variant="outline"
-                    render={<Link href="/admin/applications" />}
+                    render={<Link href="/dashboard/admin/sellers" />}
                   >
                     Review applications
                     <ArrowRight aria-hidden="true" />
@@ -363,7 +363,7 @@ export function AdminOverviewView() {
                 <CardContent className="mt-auto">
                   <Button
                     variant="outline"
-                    render={<Link href="/admin/products" />}
+                    render={<Link href="/dashboard/admin/products" />}
                   >
                     Moderate products
                     <ArrowRight aria-hidden="true" />

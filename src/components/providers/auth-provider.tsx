@@ -17,8 +17,6 @@ interface AuthContextValue {
 
 const PROTECTED_PREFIXES = [
   "/dashboard",
-  "/seller",
-  "/admin",
   "/profile",
   "/orders",
   "/cart",

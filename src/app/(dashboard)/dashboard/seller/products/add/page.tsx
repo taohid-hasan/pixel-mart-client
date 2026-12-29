@@ -11,7 +11,7 @@ export default function NewSellerProductPage() {
           variant="ghost"
           size="sm"
           className="w-fit"
-          render={<Link href="/seller/products" />}
+          render={<Link href="/dashboard/seller/products" />}
         >
           <ArrowLeft aria-hidden="true" />
           Back to My Products

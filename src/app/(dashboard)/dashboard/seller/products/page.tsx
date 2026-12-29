@@ -171,7 +171,7 @@ export default function SellerProductsPage() {
             listings.
           </p>
         </div>
-        <Button render={<Link href="/seller/products/new" />}>
+        <Button render={<Link href="/dashboard/seller/products/add" />}>
           <Plus aria-hidden="true" />
           Add Product
         </Button>
@@ -268,7 +268,7 @@ export default function SellerProductsPage() {
               Clear filters
             </Button>
           ) : (
-            <Button render={<Link href="/seller/products/new" />}>
+            <Button render={<Link href="/dashboard/seller/products/add" />}>
               <Plus aria-hidden="true" />
               Add Product
             </Button>
@@ -362,7 +362,7 @@ export default function SellerProductsPage() {
                           aria-label={`View ${product.name}`}
                           title="View"
                           render={
-                            <Link href={`/seller/products/${product.id}`} />
+                            <Link href={`/dashboard/seller/products/${product.id}`} />
                           }
                         >
                           <Eye aria-hidden="true" />
@@ -385,7 +385,7 @@ export default function SellerProductsPage() {
                             title="Edit"
                             render={
                               <Link
-                                href={`/seller/products/${product.id}/edit`}
+                                href={`/dashboard/seller/products/${product.id}/edit`}
                               />
                             }
                           >

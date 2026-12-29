@@ -69,14 +69,14 @@ export default function SellerProductViewPage() {
           variant="ghost"
           size="sm"
           className="w-fit"
-          render={<Link href="/seller/products" />}
+          render={<Link href="/dashboard/seller/products" />}
         >
           <ArrowLeft aria-hidden="true" />
           Back to My Products
         </Button>
         {product && product.status !== "archived" ? (
           <Button
-            render={<Link href={`/seller/products/${product.id}/edit`} />}
+            render={<Link href={`/dashboard/seller/products/${product.id}/edit`} />}
           >
             <Pencil aria-hidden="true" />
             Edit Product
