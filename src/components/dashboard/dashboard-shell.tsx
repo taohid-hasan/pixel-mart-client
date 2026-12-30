@@ -14,13 +14,13 @@ import {
   Package,
   PackageCheck,
   ReceiptText,
-  ShoppingBag,
   Star,
   Store,
   UserRound,
   Users,
   Wallet,
 } from "lucide-react";
+import { Logo } from "@/components/layout/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -223,16 +223,7 @@ function SidebarBody({
   return (
     <div className="flex h-full flex-col">
       <div className="flex h-16 items-center gap-2 border-b px-4">
-        <Link
-          href="/"
-          onClick={onNavigate}
-          className="flex items-center gap-2 rounded-md font-heading text-lg font-semibold tracking-tight text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
-        >
-          <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-            <ShoppingBag className="size-4" aria-hidden="true" />
-          </span>
-          PixelMart
-        </Link>
+        <Logo onClick={onNavigate} />
       </div>
 
       <div className="px-4 pt-4">

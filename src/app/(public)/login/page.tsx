@@ -17,6 +17,7 @@ import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { toast } from "@/components/ui/toast";
 import { GoogleAuthButton } from "@/components/auth/google-auth-button";
+import { Logo } from "@/components/layout/logo";
 import { authClient } from "@/lib/auth-client";
 import {
   buildAuthHref,
@@ -116,6 +117,7 @@ export function LoginForm() {
 
   return (
     <div className="mx-auto flex w-full max-w-md flex-col gap-6">
+      <Logo className="mx-auto" />
       <Card>
         <CardHeader className="text-center">
           <CardTitle>

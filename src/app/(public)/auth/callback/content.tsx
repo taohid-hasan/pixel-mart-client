@@ -2,6 +2,7 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef } from "react";
+import { Logo } from "@/components/layout/logo";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { toast } from "@/components/ui/toast";
@@ -36,6 +37,7 @@ export function AuthCallbackContent() {
   if (!isPending && !session) {
     return (
       <div className="mx-auto flex w-full max-w-md flex-col items-center gap-4 py-16 text-center">
+        <Logo />
         <h1>Sign-in not completed</h1>
         <p className="text-sm text-muted-foreground">
           We could not verify your session. Please try signing in again.
@@ -47,6 +49,7 @@ export function AuthCallbackContent() {
 
   return (
     <div className="flex flex-col items-center gap-3 py-24 text-center">
+      <Logo />
       <Spinner className="size-6" aria-hidden="true" />
       <p className="text-sm text-muted-foreground">
         Completing sign-in, please wait...

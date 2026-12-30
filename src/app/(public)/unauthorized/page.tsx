@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { Home, LayoutDashboard, LogIn, ShieldAlert } from "lucide-react";
+import { Logo } from "@/components/layout/logo";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -16,7 +17,8 @@ export default function UnauthorizedPage() {
   const { user, ready } = useAuth();
 
   return (
-    <div className="mx-auto flex w-full max-w-lg flex-col justify-center px-4 py-20 sm:px-6">
+    <div className="mx-auto flex w-full max-w-lg flex-col justify-center gap-6 px-4 py-20 sm:px-6">
+      <Logo className="mx-auto" />
       <Card>
         <CardHeader className="text-center">
           <div className="mx-auto mb-2 flex size-12 items-center justify-center rounded-full bg-destructive/10 text-destructive">

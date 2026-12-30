@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { Mail, MapPin, Phone, ShoppingBag } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
+import { Logo } from "@/components/layout/logo";
 import { Separator } from "@/components/ui/separator";
 
 const shopLinks = [
@@ -81,15 +82,7 @@ export function Footer() {
     <footer className="mt-auto border-t bg-muted/40">
       <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-2 lg:grid-cols-5">
         <div className="flex flex-col gap-4">
-          <Link
-            href="/"
-            className="flex items-center gap-2 self-start rounded-md font-heading text-lg font-semibold tracking-tight text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
-          >
-            <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-              <ShoppingBag className="size-4" aria-hidden="true" />
-            </span>
-            PixelMart
-          </Link>
+          <Logo className="self-start" />
           <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
             Your one-stop shop for quality gadgets, accessories, and everyday
             tech essentials at fair prices.

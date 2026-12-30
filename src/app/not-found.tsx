@@ -5,10 +5,10 @@ import {
   Home,
   Mail,
   SearchX,
-  ShoppingBag,
   Sparkles,
   Store,
 } from "lucide-react";
+import { Logo } from "@/components/layout/logo";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -46,15 +46,7 @@ export default function NotFound() {
     <main className="flex min-h-screen w-full items-center justify-center bg-muted/20 px-4 py-12 sm:px-6">
       <Card className="w-full max-w-xl">
         <CardHeader className="text-center">
-          <Link
-            href="/"
-            className="mx-auto inline-flex items-center gap-2 rounded-md font-heading text-base font-semibold tracking-tight text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
-          >
-            <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-              <ShoppingBag className="size-4" aria-hidden="true" />
-            </span>
-            PixelMart
-          </Link>
+          <Logo className="mx-auto" />
           <p className="mt-2 font-heading text-6xl font-semibold tracking-tight text-primary sm:text-7xl">
             404
           </p>
