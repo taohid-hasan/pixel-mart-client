@@ -4,7 +4,7 @@ Next.js App Router frontend for **PixelMart**, a digital products marketplace wh
 
 ## Live URL
 
-- **Production Site:** `<your-vercel-deployment-url>` *(set after deploying this repository to Vercel and configuring environment variables)*
+- **Production Site:** `https://pixel-mart-client-ten.vercel.app` *(set after deploying this repository to Vercel and configuring environment variables)*
 
 The client is deployed separately from **PixelMart Server** and proxies `/api/*` requests to the deployed API.
 
