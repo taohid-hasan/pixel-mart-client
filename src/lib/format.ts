@@ -5,6 +5,13 @@ export function formatCurrency(value: number) {
   }).format(value);
 }
 
+export function formatBdt(value: number) {
+  return `৳${new Intl.NumberFormat("en-US", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(value)}`;
+}
+
 export function formatDate(value: string | null | undefined) {
   if (!value) return "—";
   const date = new Date(value);

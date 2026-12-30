@@ -570,6 +570,9 @@ export interface AdminPayment {
   status: string;
   paymentMethod: string;
   amount: number;
+  usdAmount?: number;
+  exchangeRate?: number | null;
+  bdtAmount?: number | null;
   currency: string;
   buyer: AdminPaymentBuyer | null;
   validationDetails: AdminPaymentValidationDetails | null;

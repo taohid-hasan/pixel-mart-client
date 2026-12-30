@@ -36,7 +36,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Spinner } from "@/components/ui/spinner";
 import { toast } from "@/components/ui/toast";
 import { ApiError, getCart, initCheckout } from "@/lib/api";
-import { formatCurrency } from "@/lib/format";
+import { formatBdt, formatCurrency } from "@/lib/format";
 import type { CartState } from "@/lib/marketplace-types";
 
 const PHONE_MAX_LENGTH = 30;
@@ -221,6 +221,13 @@ export function CheckoutView() {
     discount: 0,
     finalAmount: 0,
   };
+  const exchangeRate = Number(summary.exchangeRate);
+  const bdtAmount = Number(summary.bdtAmount);
+  const hasBdtConversion =
+    Number.isFinite(bdtAmount) &&
+    bdtAmount > 0 &&
+    Number.isFinite(exchangeRate) &&
+    exchangeRate > 0;
 
   if (!cart || items.length === 0) {
     return (
@@ -427,6 +434,12 @@ export function CheckoutView() {
             <div className="border-t pt-4">
               <OrderTotals summary={summary} />
             </div>
+
+            {hasBdtConversion ? (
+              <p className="rounded-lg border bg-muted/40 px-3 py-2 text-sm font-medium">
+                You will pay {formatBdt(bdtAmount)} (1 USD = {exchangeRate} BDT)
+              </p>
+            ) : null}
 
             <p className="text-xs leading-5 text-muted-foreground">
               Totals are calculated by the server from the current prices in

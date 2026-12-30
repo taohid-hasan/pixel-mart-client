@@ -42,6 +42,7 @@ import {
   type AdminPayment,
 } from "@/lib/api";
 import {
+  formatBdt,
   formatCurrency,
   formatDateTime,
 } from "@/lib/format";
@@ -314,6 +315,18 @@ export function AdminPaymentsView() {
                 payment.buyer?.name?.trim() || "Unknown buyer";
               const buyerEmail = payment.buyer?.email?.trim() || "";
               const cardSummary = getCardSummary(payment);
+              const usdAmount =
+                typeof payment.usdAmount === "number" &&
+                Number.isFinite(payment.usdAmount)
+                  ? payment.usdAmount
+                  : payment.amount;
+              const bdtAmount =
+                typeof payment.bdtAmount === "number" &&
+                Number.isFinite(payment.bdtAmount)
+                  ? payment.bdtAmount
+                  : null;
+              const validatedInBdt =
+                (details?.currency ?? "").toUpperCase() === "BDT";
               return (
                 <Card
                   key={`${payment.orderId}-${payment.transactionId}`}
@@ -354,11 +367,11 @@ export function AdminPaymentsView() {
                         <dt className="text-xs text-muted-foreground">
                           Amount
                         </dt>
-                        <dd className="font-semibold">
-                          {formatCurrency(payment.amount)}
-                          {payment.currency ? (
-                            <span className="ml-1 text-xs font-normal text-muted-foreground">
-                              {payment.currency}
+                        <dd className="flex flex-col gap-0.5 font-semibold">
+                          <span>{formatCurrency(usdAmount)}</span>
+                          {bdtAmount !== null ? (
+                            <span className="text-xs font-normal text-muted-foreground">
+                              {formatBdt(bdtAmount)}
                             </span>
                           ) : null}
                         </dd>
@@ -438,7 +451,9 @@ export function AdminPaymentsView() {
                               Validated amount
                             </dt>
                             <dd>
-                              {formatCurrency(details.paidAmount)}
+                              {validatedInBdt
+                                ? formatBdt(details.paidAmount)
+                                : formatCurrency(details.paidAmount)}
                               {details.currency ? (
                                 <span className="ml-1 text-xs text-muted-foreground">
                                   {details.currency}

@@ -106,6 +106,8 @@ export interface CartSummary {
   subtotal: number;
   discount: number;
   finalAmount: number;
+  exchangeRate?: number;
+  bdtAmount?: number;
 }
 
 export interface CartState {
